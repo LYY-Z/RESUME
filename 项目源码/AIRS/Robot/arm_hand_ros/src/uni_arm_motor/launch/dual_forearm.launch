@@ -1,0 +1,17 @@
+<launch>
+  <group if="1">
+    <node name="taihu_motor" pkg="taihu_motor" type="dual_forearm_node" output="screen">
+      <param name="can_interface" value="can0"/> 
+      <param name="ctrl_mode" value="2" type="int" />
+      <param name="publish_freq" value="50"/>
+      <rosparam param="left_joints">[11, 12, 13, 14]</rosparam>
+      <rosparam param="left_joint_directions">[-1, 1, -1, -1]</rosparam>
+      <param name="left_joint_cmd_topic" value="/left/Arm/JointCommand"/>
+      <param name="left_joint_state_topic" value="/left/Arm/JointState"/>
+      <rosparam param="right_joints">[15, 16, 17, 18]</rosparam>  
+      <rosparam param="right_joint_directions">[1, -1, 1, 1]</rosparam>    
+      <param name="right_joint_cmd_topic" value="/right/Arm/JointCommand"/>
+      <param name="right_joint_state_topic" value="/right/Arm/JointState"/>
+    </node>
+  </group>
+</launch>

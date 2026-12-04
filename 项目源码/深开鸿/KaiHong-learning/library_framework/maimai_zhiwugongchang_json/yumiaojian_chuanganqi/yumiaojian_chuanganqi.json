@@ -1,0 +1,59 @@
+{
+    "name": "育苗间传感器",
+    "code": "nursery_sensor",
+    "properties": [
+        {
+            "need": 0,
+            "valueType": {
+                "expands": {},
+                "type": "double"
+            },
+            "name": "CO2浓度",
+            "id": "CO2",
+            "expands": {
+                "source": "device",
+                "metrics": [],
+                "type": [
+                    "read",
+                    "report"
+                ]
+            }
+        },
+        {
+            "need": 0,
+            "valueType": {
+                "expands": {},
+                "type": "double"
+            },
+            "name": "空气湿度",
+            "id": "AIR_HUMIDITY",
+            "expands": {
+                "source": "device",
+                "metrics": [],
+                "type": [
+                    "read",
+                    "report"
+                ]
+            }
+        },
+        {
+            "need": 0,
+            "valueType": {
+                "expands": {},
+                "type": "double"
+            },
+            "name": "空气温度",
+            "id": "AIR_TEMPERATURE",
+            "expands": {
+                "source": "device",
+                "metrics": [],
+                "type": [
+                    "read",
+                    "report"
+                ]
+            }
+        }
+    ],
+    "actions": [],
+    "events": []
+}

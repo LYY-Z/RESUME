@@ -1,0 +1,24 @@
+H:\Miniconda39\envs\plant2\Lib\site-packages\pygame\pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_stream, resource_exists
+pygame 2.5.2 (SDL 2.28.3, Python 3.11.15)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+2026-05-09 10:53:51,626 [INFO] ============================================================
+2026-05-09 10:53:51,626 [INFO]   Smart Plant System - Server (ZhipuAI + Voice)
+2026-05-09 10:53:51,626 [INFO] ============================================================
+2026-05-09 10:53:51,726 [INFO] Playing music: F:\smart_plant\smart_plant_system2\server\old_server\music\calm.mp3 (loops=0)
+2026-05-09 10:53:51,750 [INFO] server listening on 0.0.0.0:8766
+2026-05-09 10:53:51,750 [INFO] WebSocket Server started on ws://0.0.0.0:8766
+2026-05-09 10:53:52,366 [INFO] connection open
+2026-05-09 10:53:52,367 [INFO] WebSocket client connected. Total: 1
+2026-05-09 10:53:53,727 [INFO] TCP Server started on 0.0.0.0:5001
+2026-05-09 10:53:54,492 [INFO] TCP Client connected: ('127.0.0.1', 55391)
+2026-05-09 10:53:54,508 [INFO] connection failed (400 Bad Request)
+2026-05-09 10:53:54,508 [INFO] connection closed
+2026-05-09 10:54:08,689 [INFO] WebSocket client disconnected. Total: 0
+2026-05-09 10:54:08,690 [INFO] connection closed
+2026-05-09 10:55:18,010 [INFO] connection open
+2026-05-09 10:55:18,010 [INFO] WebSocket client connected. Total: 1
+2026-05-09 10:55:30,664 [INFO] WebSocket client disconnected. Total: 0
+2026-05-09 10:55:30,664 [INFO] connection closed
+2026-05-09 10:55:45,920 [INFO] connection open
+2026-05-09 10:55:45,920 [INFO] WebSocket client connected. Total: 1

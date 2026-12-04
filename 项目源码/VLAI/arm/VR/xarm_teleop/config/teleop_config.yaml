@@ -1,0 +1,96 @@
+# xarm_teleop 遥操作配置文件
+# 修改此文件以适配不同机型、不同安装环境
+# 所有相对路径均相对于此配置文件所在目录
+
+# ─────────────────────────────────────────────
+# 机器人模型配置
+# ─────────────────────────────────────────────
+robot:
+  # MuJoCo 场景文件路径（必填）
+  xml_path: "../openarm/scene.xml"
+
+  # 初始关节角（弧度）
+  # 左臂 9 维：7 个关节 + 2 个夹爪
+  # 右臂 9 维：7 个关节 + 2 个夹爪
+  qpos_init:
+    left:  [0.141, -0.144, 0.253, 0.870, -0.012, 0.127, -0.906, 0.0, 0.0]
+    right: [-0.141, 0.144, -0.253, 0.870, 0.012, 0.127, 0.906, 0.0, 0.0]
+
+# ─────────────────────────────────────────────
+# IK 求解器配置
+# ─────────────────────────────────────────────
+ik:
+  # QP 求解器："osqp"（默认）或 "daqp"（速度更快）
+  solver: "osqp"
+
+  # IK 求解频率（Hz）
+  frequency_hz: 200
+
+  # 任务权重（越大越优先满足该约束）
+  position_cost: 1.0       # 末端位置任务权重
+  orientation_cost: 0.5    # 末端姿态任务权重
+  posture_cost: 0.01       # 姿态保持权重（防止关节角漂移）
+
+  # Levenberg-Marquardt 阻尼系数（控制 IK 步长稳定性）
+  lm_damping: 0.05
+
+# ─────────────────────────────────────────────
+# VR 数据源配置
+# ─────────────────────────────────────────────
+xr:
+  # 数据源类型："xrobotoolkit"（默认）或 "custom"（用户实现）
+  provider: "xrobotoolkit"
+
+  # VR 坐标系到世界坐标系的旋转矩阵（3x3）
+  # 默认值对应头显 Z 轴朝前 → 世界 Y 轴朝上的约定
+  coordinate_transform:
+    R: [[0, 0, -1], [-1, 0, 0], [0, 1, 0]]
+
+  # VR 姿态 EMA 滤波系数（0~1，越小越平滑但延迟越大）
+  filter_alpha: 0.3
+
+# ─────────────────────────────────────────────
+# 控制参数配置
+# ─────────────────────────────────────────────
+control:
+  left:
+    # VR 设备名（对应 XRPoseProvider.get_pose 的 device_name 参数）
+    pose_source: "left_controller"
+
+    # 激活按键（按住此键才跟随 VR 控制器运动）
+    activate_trigger: "left_grip"
+
+    # 末端执行器 MuJoCo body 名称（必须与 scene.xml 一致）
+    ee_link: "openarm_left_hand_tcp"
+
+    # 运动缩放比例（1.0=1:1 映射，0.5=半速）
+    scale_factor: 1.0
+
+    # 夹爪控制配置
+    gripper:
+      trigger: "left_trigger"
+      open_pos: [0.0, 0.0]        # 完全张开时夹爪关节角
+      close_pos: [0.044, 0.044]   # 完全闭合时夹爪关节角
+
+  right:
+    pose_source: "right_controller"
+    activate_trigger: "right_grip"
+    ee_link: "openarm_right_hand_tcp"
+    scale_factor: 1.0
+    gripper:
+      trigger: "right_trigger"
+      open_pos: [0.0, 0.0]
+      close_pos: [0.044, 0.044]
+
+# ─────────────────────────────────────────────
+# 复位配置
+# ─────────────────────────────────────────────
+reset:
+  # 触发复位的按键名
+  button: "A"
+
+  # 防抖冷却时间（秒），防止按键抖动导致重复触发
+  cooldown_sec: 0.5
+
+  # 复位动画时长（秒）
+  animation_duration_sec: 3.0

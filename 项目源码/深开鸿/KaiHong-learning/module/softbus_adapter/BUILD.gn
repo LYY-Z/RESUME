@@ -1,0 +1,47 @@
+# Copyright (c) 2022 Huawei Device Co., Ltd.
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+import("//build/ohos.gni")
+import("../.././plugin.gni")
+
+ohos_shared_library("thingaccess_softbus_adapter") {
+    sources = [
+        "src/softbus_adapter.cpp",
+    ]
+    include_dirs = [
+        "include",
+        "${json_path}/include",
+        "${utils_path}/include",
+        "${framework_path}/native/include",
+        "${device_manager_path}/interfaces/inner_kits/native_cpp/include",
+        "${device_manager_path}/interfaces/inner_kits/native_cpp/include/ipc"
+        "${communication_path}/dsoftbus/interfaces/kits",
+    ]
+
+    external_deps = [
+        "hilog:libhilog",
+        "ipc:ipc_core",
+        "c_utils:utils",
+        "dsoftbus:softbus_client",
+        "device_manager:devicemanagersdk"
+    ]
+
+    use_exceptions = true
+
+    part_name = "kh_edgecomputing_thing_accessmanager_meta"
+    subsystem_name = "kh_edgecomputing"
+}
+
+group("thingaccess_softbus_adapter_target") {
+    deps = [ ":thingaccess_softbus_adapter" ]
+}

@@ -1,0 +1,80 @@
+# Copyright (c) 2025 Shenzhen Kaihong Digital Industry Development Co., Ltd.
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+import("//build/ohos.gni")
+import("../../../plugin.gni")
+
+ohos_shared_library("libsmart_farm_handler") {
+    sources = [
+        "src/smart_farm_handler.cpp",
+    ]
+
+    use_exceptions = true
+
+    include_dirs = plugin_include_dirs
+    include_dirs += [
+        "include",
+        "../device_handler/base",
+        "../../module/snap7_adapter/include",
+    ]
+
+    deps = [
+        "../device_handler:libbase_device_handler_static",
+        "../../module/snap7_adapter:snap7_adapter_static",
+    ]
+    deps += plugin_deps
+
+    external_deps = plugin_external_deps
+
+    part_name = "kh_edgecomputing_thing_accessmanager_meta"
+    subsystem_name = "kh_edgecomputing"
+}
+
+ohos_executable("snap7_mock_plc") {
+    sources = [
+        "test/main.cpp",
+        "test/snap7_mock_server.cpp",
+    ]
+
+    use_exceptions = true
+
+    include_dirs = plugin_include_dirs
+    include_dirs += [
+        "include",
+        "test",
+        "../device_handler/base",
+        "../../module/snap7_adapter/include",
+        "../../module/snap7-stack/src/core",
+        "../../module/snap7-stack/src/sys",
+        "../../module/snap7-stack/src/lib",
+    ]
+
+    deps = [
+        "../../module/snap7_adapter:snap7_adapter_static",
+    ]
+    deps += plugin_deps
+
+    external_deps = plugin_external_deps
+
+    part_name = "kh_edgecomputing_thing_accessmanager_meta"
+    subsystem_name = "kh_edgecomputing"
+    install_enable = true
+}
+
+group("smart_farm_component_target") {
+    deps = [
+        ":libsmart_farm_handler",
+        ":snap7_mock_plc",
+    ]
+}
+

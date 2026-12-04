@@ -1,0 +1,14 @@
+<launch>
+    <rosparam file="$(find chassis_controller)/config/pid_params.yaml" />
+
+    <arg name="freq" default="100"/>
+
+    <node name="log_data_node" pkg="chassis_controller" type="log_data_node.py" output="screen">
+        <param name="freq" value="$(arg freq)" />
+        <param name="arm_joint_num" value="4" />
+        <param name="chassis_joint_num" value="3" />
+        <param name="csv_directory" value="$(find chassis_controller)/saves/state" />
+        <param name="model_params_path" value="$(find chassis_controller)/config/model_params.yaml" />
+    </node>
+    
+</launch>

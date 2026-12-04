@@ -1,0 +1,35 @@
+- chart_name: "Joint Velocities"
+  data_source_name: "joint_vel_history"
+  series_names: ["J1_Vel", "J2_Vel", "J3_Vel", "J1_VelCmd", "J2_VelCmd", "J3_VelCmd"]
+  unit: "rad/s"
+  max_abs: 8.0
+
+- chart_name: "3D Angular Velocity"
+  data_source_name: "ang_vel_history"
+  series_names: ["W_X", "W_Y", "W_Z"]
+  unit: "rad/s"
+  max_abs: 3.0
+  
+- chart_name: "3D Attitude"
+  data_source_name: "pose_history"
+  series_names: ["A_X", "A_Y", "A_Z"]
+  unit: "rad"
+  max_abs: 1.5
+
+- chart_name: "3D Acceleration"
+  data_source_name: "lin_acc_history"
+  series_names: ["AX", "AY", "AZ"]
+  unit: "m/s^2"
+  max_abs: 10.0
+
+- chart_name: "2D Velocity"
+  data_source_name: "vel_history"
+  series_names: ["V_X", "V_Y"]
+  unit: "m/s"
+  max_abs: 1.0
+
+- chart_name: "2D Position"
+  data_source_name: "pos_history"
+  series_names: ["X", "Y"]
+  unit: "m"
+  max_abs: 2.0

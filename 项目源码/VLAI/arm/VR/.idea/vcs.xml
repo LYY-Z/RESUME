@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="VcsDirectoryMappings">
+    <mapping directory="$PROJECT_DIR$/xarm_teleop/XRoboToolkit-PC-Service" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/xarm_teleop/XRoboToolkit-PC-Service-Pybind" vcs="Git" />
+  </component>
+</project>

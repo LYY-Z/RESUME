@@ -1,0 +1,3 @@
+port: /dev/head
+baud: 115200
+sync_ears: true

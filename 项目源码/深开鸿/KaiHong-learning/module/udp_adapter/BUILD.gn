@@ -1,0 +1,50 @@
+# Copyright (c) 2022 Huawei Device Co., Ltd.
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+import("//build/ohos.gni")
+import("../../../plugin.gni")
+
+ohos_shared_library("libudp_adapter") {
+    sources = [
+        "src/udp_client.cpp",
+        "src/encode.cpp"
+    ]
+    include_dirs = [
+        "include",
+        "${json_path}/include",
+        "${uv_path}/include",
+        "${openssl_path}/include",
+        "${framework_path}/native/include",
+        "${utils_path}/include",
+    ]
+
+    deps = [
+        "${openssl_path}:libcrypto_shared",
+    ]
+
+    external_deps = [
+        "hilog:libhilog",
+        "ipc:ipc_core",
+        "c_utils:utils",
+        "libuv:uv"
+    ]
+
+    use_exceptions = true
+
+    part_name = "kh_edgecomputing_thing_accessmanager_meta"
+    subsystem_name = "kh_edgecomputing"
+}
+
+group("udp_adapter_target") {
+  deps = [ ":libudp_adapter" ]
+}

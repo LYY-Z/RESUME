@@ -1,0 +1,17 @@
+{
+  "name": "test-tcp-connection",
+  "timestamp": "2026-05-08T18:44:52",
+  "passed": true,
+  "checks": [
+    {
+      "port": 5000,
+      "passed": true,
+      "detail": "connected"
+    },
+    {
+      "port": 5001,
+      "passed": true,
+      "detail": "connected"
+    }
+  ]
+}

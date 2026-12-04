@@ -1,0 +1,23 @@
+# ========== 摇杆轴 ==========
+axis_left_x: 0
+axis_left_y: 1
+axis_right_x: 3
+axis_right_y: 4
+# ========== 扳机轴（线性输入，0.0~1.0）==========
+axis_trigger_left: 2  # LT
+axis_trigger_right: 5  # LT
+# ========== 面板按键（主操作区，十字排列）==========
+button_face_bottom: 0   # A
+button_face_right:  1   # B
+button_face_left:   2   # X
+button_face_top:    3   # Y
+# ========== 肩部按键 ==========
+button_shoulder_left:  4  # LB
+button_shoulder_right: 5  # RB
+# ========== 系统与功能键 ==========
+button_select:   6   # View
+button_start:    7   # Menu
+button_guide:    8   # Xbox
+# ========== 摇杆按下 ==========
+button_stick_left:  9
+button_stick_right: 10

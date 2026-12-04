@@ -1,0 +1,5 @@
+<launch>
+    <node name="head_driver_node" pkg="robot_head_control" type="head_driver_node.py" output="screen">
+        <rosparam command="load" file="$(find robot_head_control)/config/head_control.yaml" />
+    </node>
+</launch>

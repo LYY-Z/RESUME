@@ -1,0 +1,103 @@
+{
+    "name": "二氧化碳控制",
+    "code": "co2_control",
+    "properties": [
+        {
+            "need": 0,
+            "valueType": {
+                "expands": {},
+                "type": "int"
+            },
+            "name": "CO2浓度",
+            "description": "",
+            "expands": {
+                "source": "device",
+                "metrics": [],
+                "type": [
+                    "read",
+                    "report"
+                ]
+            },
+            "id": "CO2"
+        },
+        {
+            "need": 0,
+            "valueType": {
+                "expands": {},
+                "type": "int"
+            },
+            "name": "开关状态",
+            "expands": {
+                "source": "device",
+                "metrics": [],
+                "type": [
+                    "read",
+                    "report"
+                ]
+            },
+            "id": "openClose"
+        },
+        {
+            "need": 0,
+            "valueType": {
+                "expands": {},
+                "type": "int"
+            },
+            "name": "手自动模式",
+            "expands": {
+                "source": "device",
+                "metrics": [],
+                "type": [
+                    "read",
+                    "report"
+                ]
+            },
+            "id": "MANUAL_AUTO"
+        }
+    ],
+    "actions": [
+        {
+            "output": {
+                "expands": {},
+                "type": "object",
+                "properties": []
+            },
+            "async": false,
+            "need": 0,
+            "inputs": [
+                {
+                    "valueType": {
+                        "expands": {},
+                        "type": "int"
+                    },
+                    "name": "模式",
+                    "id": "status"
+                }
+            ],
+            "name": "手自动切换",
+            "id": "MANUAL_AUTO"
+        },
+        {
+            "output": {
+                "expands": {},
+                "type": "object",
+                "properties": []
+            },
+            "async": false,
+            "need": 0,
+            "inputs": [
+                {
+                    "valueType": {
+                        "expands": {},
+                        "type": "int"
+                    },
+                    "name": "开关切换",
+                    "id": "open_status"
+                }
+            ],
+            "name": "开关",
+            "id": "openClose"
+        }
+    ],
+    "events": []
+}

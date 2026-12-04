@@ -1,0 +1,50 @@
+# Copyright (c) 2025 Shenzhen Kaihong Digital Industry Development Co., Ltd.
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+import("//build/ohos.gni")
+import("../../../plugin.gni")
+
+ohos_shared_library("libl0_mock_handler") {
+    sources = [
+        "src/l0_mock_handler.cpp"
+    ]
+
+    use_exceptions = true
+
+    include_dirs = plugin_include_dirs
+    include_dirs += [
+        "include",
+        "../device_handler/base",
+        "${gpio_manager_path}/interface/innerkits/native/include",
+        "../../../../../peripherals/frameworks/native/include",
+        "../../../../../peripherals/interfaces/inner_api/include",
+    ]
+
+    deps = [
+        "../device_handler:libbase_device_handler",  # 依赖 BaseDeviceHandler 基类
+    ]
+    deps += plugin_deps
+
+    external_deps = plugin_external_deps
+    external_deps += [
+        "gpio_manager:gpio_client",
+        "khthingaccessmanager_peripherals:khthingaccessmanager_peripherals_client",
+    ]
+
+    part_name = "kh_edgecomputing_thing_accessmanager_meta"
+    subsystem_name = "kh_edgecomputing"
+}
+
+group("l0_mock_component_target") {
+  deps = [ ":libl0_mock_handler" ]
+}

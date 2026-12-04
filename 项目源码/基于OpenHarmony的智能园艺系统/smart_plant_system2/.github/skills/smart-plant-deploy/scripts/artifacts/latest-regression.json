@@ -1,0 +1,28 @@
+{
+  "name": "run-tests",
+  "timestamp": "2026-05-08T18:44:52",
+  "passed": true,
+  "results": [
+    {
+      "script": "test-tcp-connection.py",
+      "passed": true,
+      "returncode": 0,
+      "stdout": "[ok] tcp port 5000 connected\n[ok] tcp port 5001 connected\n",
+      "stderr": ""
+    },
+    {
+      "script": "test-websocket.py",
+      "passed": true,
+      "returncode": 0,
+      "stdout": "[ok] new system_status system_status\n[ok] new sensor_update sensor_update\n[ok] old sensor_update sensor_update\n[ok] new detection_update detection_update\n[ok] old detection_update detection_update\n[ok] new clear detection detection_update\n[ok] old clear detection detection_update\n",
+      "stderr": ""
+    },
+    {
+      "script": "test-frontend-ui.py",
+      "passed": true,
+      "returncode": 0,
+      "stdout": "[ok] index versioned script index.html app.js version\n[ok] agent-lab versioned script agent-lab.html script version\n[ok] learning status rehydration guard agent-lab.js contains system_status learning_status handling\n[ok] empty detection helper guard agent-lab.js contains empty detection injection path\n[ok] music play protocol guard app.js manual play sequence\n[ok] music stop protocol guard app.js manual stop sequence\n[ok] served index page http://127.0.0.1:8000/index.html\n[ok] served agent-lab page http://127.0.0.1:8000/agent-lab.html\n",
+      "stderr": ""
+    }
+  ]
+}

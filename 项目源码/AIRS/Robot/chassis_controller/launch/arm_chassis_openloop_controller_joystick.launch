@@ -1,0 +1,85 @@
+<launch>
+    <rosparam file="$(find chassis_controller)/config/pid_params.yaml" />
+    <rosparam file="$(find chassis_controller)/config/model_params.yaml" />
+
+    <arg name="chassis_freq" default="100"/>
+    <arg name="arm_freq" default="50"/>
+    <arg name="cmd_freq" default="10"/>
+    <arg name="chassis_mode" default="1"/>
+    <arg name="arm_mode" default="2"/>
+
+    <!-- 底盘电机节点 -->
+    <node name="chassis_node" pkg="my_robot" type="chassis_node" output="screen" respawn="false" respawn_delay="30">
+        <param name="can_interface" value="can2"/>            
+        <param name="publish_freq" value="$(arg chassis_freq)"/>
+        <!-- mode: 0：IMPEDANCE/1：SPEED/2：POSITION -->
+        <param name="mode" value="$(arg chassis_mode)"/>
+        <!-- chassis motor id: 1：front motor/2：left rear motor/3：right rear motor -->
+        <rosparam param="chassis_motors">[1,2,3]</rosparam>
+        <param name="chassis_cmd_topic" value="/chassis_cmd_topic"/>
+        <param name="chassis_state_topic" value="/chassis_state_topic"/>
+    </node>
+
+    <!-- 手臂电机节点 -->
+    <node name="taihu_motor" pkg="taihu_motor" type="dual_forearm_node" output="screen">
+      <param name="can_interface" value="can0"/> 
+      <param name="ctrl_mode" value="$(arg arm_mode)" type="int" />
+      <param name="publish_freq" value="$(arg arm_freq)"/>
+      <rosparam param="left_joints">[11, 12, 13, 14]</rosparam>
+      <rosparam param="left_joint_directions">[-1, 1, -1, -1]</rosparam>
+      <param name="left_joint_cmd_topic" value="/left/Arm/JointCommand"/>
+      <param name="left_joint_state_topic" value="/left/Arm/JointState"/>
+      <rosparam param="right_joints">[15, 16, 17, 18]</rosparam>  
+      <rosparam param="right_joint_directions">[1, -1, 1, 1]</rosparam>    
+      <param name="right_joint_cmd_topic" value="/right/Arm/JointCommand"/>
+      <param name="right_joint_state_topic" value="/right/Arm/JointState"/>
+    </node>
+
+    <!-- 手臂执行轨迹节点 -->
+    <node name="arm_trajectory_node" pkg="arm_controller" type="arm_trajectory_node.py" output="screen">
+        <param name="file_dir" value="$(find arm_controller)/config/episodes" />
+        <param name="joint_num" value="4" />
+        <param name="freq" value="$(arg arm_freq)" />
+    </node>
+
+    <!-- 底盘控制节点 -->
+    <node name="openloop_controller_node" pkg="chassis_controller" type="openloop_controller_node" output="screen">
+        <param name="freq" value="$(arg chassis_freq)" />
+        <param name="mode" value="$(arg chassis_mode)" />
+        <!-- 0: IMPEDANCE 1: SPEED 2: POSITION -->
+        <param name="cmd_freq" value="$(arg cmd_freq)" />
+        <param name="cmd_smooth" value="0.25" />
+    </node>
+    
+    <!-- 遥控器节点 -->
+    <node pkg="chassis_controller" type="joystick_node_common.py" name="joystick_node" output="screen">
+        <rosparam file="$(find chassis_controller)/config/ps2.yaml" />
+        <!-- <rosparam file="$(find chassis_controller)/config/xbox.yaml" /> -->
+        <param name="linear_scale" value="0.1" />
+        <param name="angular_scale" value="0.4" />
+        <param name="deadzone" value="0.1" />
+        <param name="debounce" value="0.5" />
+        <param name="boost_duration" value="1.0" />
+        <param name="rate" value="$(arg cmd_freq)" />
+    </node>
+
+    <!-- 眼睛节点 -->
+    <node pkg="eyes" type="eyes.py" name="dual_eyes" output="screen">
+        <param name="port0" value="/dev/left_eye"/>
+        <param name="port1" value="/dev/right_eye"/>
+        <param name="baudrate" value="115200"/>
+        <param name="auto_interval" value="3.0"/>
+
+    </node>
+    
+    <!-- 眼睛节点 -->
+    <node name="head_driver_node" pkg="robot_head_control" type="head_driver_node.py" output="screen">
+        <rosparam command="load" file="$(find robot_head_control)/config/head_control.yaml" />
+    </node>
+    
+    <!-- 灯带节点 -->
+    <node pkg="robot_led_control" type="led_driver_node.py" name="led_driver_node" output="screen">
+        <rosparam command="load" file="$(find robot_led_control)/config/led_control.yaml" />
+    </node>
+
+</launch>

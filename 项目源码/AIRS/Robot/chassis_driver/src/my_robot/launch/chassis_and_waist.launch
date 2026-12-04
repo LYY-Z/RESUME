@@ -1,0 +1,42 @@
+<launch>
+
+    <group if="1">
+        <!-- 机器人全局运动命令 转换成 底盘和腰部 命令节点 -->
+        <!-- <node name="twist_to_wheel" pkg="my_robot" type="twist_to_wheel_node" output="screen" respawn="false"/> -->
+
+        <!-- 底盘 电机控制节点 -->
+        <node name="chassis_node" pkg="my_robot" type="chassis_node" output="screen" respawn="false" respawn_delay="30">
+            <param name="can_interface" value="can2"/>            
+            <param name="publish_freq" value="100"/>
+            <!-- mode: 0：IMPEDANCE/1：SPEED/2：POSITION -->
+            <param name="mode" value="1"/>
+            <!-- chassis motor id: 1：front motor/2：left rear motor/3：right rear motor -->
+            <rosparam param="chassis_motors">[1,2,3]</rosparam>
+            <param name="chassis_cmd_topic" value="/chassis_cmd_topic"/>
+            <param name="chassis_state_topic" value="/chassis_state_topic"/>
+        </node>
+
+
+
+    </group>
+
+    <group if="0">
+
+        <!-- 腰部 电机控制节点 -->
+        <node name="waist_node" pkg="my_robot" type="chassis_node" output="screen" respawn="false" respawn_delay="30">
+            <param name="can_interface" value="can0"/>            
+            <param name="publish_freq" value="100"/>
+            <!-- chassis motor id: 4：waist motor -->
+            <rosparam param="chassis_motors">[4]</rosparam>
+            <param name="chassis_cmd_topic" value="/waist_cmd_topic"/>
+            <param name="chassis_state_topic" value="/waist_state_topic"/>
+        </node>
+
+        <node name="chassis_and_waist" pkg="my_robot" type="can_test_node" output="screen" respawn="false" respawn_delay="30">
+            <param name="can_interface" value="can0"/> 
+
+        </node>
+    </group>
+
+</launch>
+

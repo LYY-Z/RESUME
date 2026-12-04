@@ -1,0 +1,12 @@
+import("//build/ohos.gni")
+
+group("thingaccessmanager_module_target") {
+    deps = [
+        "report_timer:report_timer_target",
+        "udp_adapter:udp_adapter_target",
+        # "aiao_adapter:aiao_adapter_target",
+        # "dido_adapter:dido_adapter_target",
+        "modbus_adapter:modbus_adapter_target",
+        "mqtt_adapter:mqtt_adapter_target"
+    ]
+}

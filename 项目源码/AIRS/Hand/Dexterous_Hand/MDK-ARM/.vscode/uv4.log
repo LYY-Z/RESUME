@@ -1,0 +1,35 @@
+*** Using Compiler 'V5.06 update 7 (build 960)', folder: 'F:\Keil\Core\ARM\ARMCC\Bin'
+Build target 'Dexterous_Hand'
+Note: source file '..\application\hand_controller\command_process.c' - object file renamed from 'Dexterous_Hand\command_process.o' to 'Dexterous_Hand\command_process_1.o'.Note: source file '..\application\hand_controller\finger_servo.c' - object file renamed from 'Dexterous_Hand\finger_servo.o' to 'Dexterous_Hand\finger_servo_1.o'.Note: source file '..\application\hand_controller\pwm_driver.c' - object file renamed from 'Dexterous_Hand\pwm_driver.o' to 'Dexterous_Hand\pwm_driver_1.o'.Note: source file '..\bsp\Src\gpio.c' - object file renamed from 'Dexterous_Hand\gpio.o' to 'Dexterous_Hand\gpio_1.o'.Note: source file '..\bsp\Src\stm32f1xx_hal_msp.c' - object file renamed from 'Dexterous_Hand\stm32f1xx_hal_msp.o' to 'Dexterous_Hand\stm32f1xx_hal_msp_1.o'.Note: source file '..\bsp\Src\stm32f1xx_it.c' - object file renamed from 'Dexterous_Hand\stm32f1xx_it.o' to 'Dexterous_Hand\stm32f1xx_it_1.o'.Note: source file '..\bsp\Src\tim.c' - object file renamed from 'Dexterous_Hand\tim.o' to 'Dexterous_Hand\tim_1.o'.Note: source file '..\bsp\Src\usart.c' - object file renamed from 'Dexterous_Hand\usart.o' to 'Dexterous_Hand\usart_1.o'.Note: source file '..\bsp\Src\system_stm32f1xx.c' - object file renamed from 'Dexterous_Hand\system_stm32f1xx.o' to 'Dexterous_Hand\system_stm32f1xx_1.o'.linking...
+Dexterous_Hand\Dexterous_Hand.axf: Error: L6218E: Undefined symbol HAL_Delay (referred from finger_servo_1.o).
+Dexterous_Hand\Dexterous_Hand.axf: Error: L6218E: Undefined symbol HAL_TIM_PWM_Start (referred from pwm_driver_1.o).
+Dexterous_Hand\Dexterous_Hand.axf: Error: L6218E: Undefined symbol HAL_CAN_IRQHandler (referred from stm32f1xx_it_1.o).
+Dexterous_Hand\Dexterous_Hand.axf: Error: L6218E: Undefined symbol HAL_IncTick (referred from stm32f1xx_it_1.o).
+Dexterous_Hand\Dexterous_Hand.axf: Error: L6218E: Undefined symbol HAL_UART_IRQHandler (referred from stm32f1xx_it_1.o).
+Dexterous_Hand\Dexterous_Hand.axf: Error: L6218E: Undefined symbol HAL_GPIO_Init (referred from tim_1.o).
+Dexterous_Hand\Dexterous_Hand.axf: Error: L6218E: Undefined symbol HAL_TIMEx_ConfigBreakDeadTime (referred from tim_1.o).
+Dexterous_Hand\Dexterous_Hand.axf: Error: L6218E: Undefined symbol HAL_TIMEx_MasterConfigSynchronization (referred from tim_1.o).
+Dexterous_Hand\Dexterous_Hand.axf: Error: L6218E: Undefined symbol HAL_TIM_PWM_ConfigChannel (referred from tim_1.o).
+Dexterous_Hand\Dexterous_Hand.axf: Error: L6218E: Undefined symbol HAL_TIM_PWM_Init (referred from tim_1.o).
+Dexterous_Hand\Dexterous_Hand.axf: Error: L6218E: Undefined symbol HAL_GPIO_DeInit (referred from usart_1.o).
+Dexterous_Hand\Dexterous_Hand.axf: Error: L6218E: Undefined symbol HAL_NVIC_DisableIRQ (referred from usart_1.o).
+Dexterous_Hand\Dexterous_Hand.axf: Error: L6218E: Undefined symbol HAL_NVIC_EnableIRQ (referred from usart_1.o).
+Dexterous_Hand\Dexterous_Hand.axf: Error: L6218E: Undefined symbol HAL_NVIC_SetPriority (referred from usart_1.o).
+Dexterous_Hand\Dexterous_Hand.axf: Error: L6218E: Undefined symbol HAL_UART_Init (referred from usart_1.o).
+Dexterous_Hand\Dexterous_Hand.axf: Error: L6218E: Undefined symbol HAL_UART_Receive (referred from usart_1.o).
+Dexterous_Hand\Dexterous_Hand.axf: Error: L6218E: Undefined symbol HAL_UART_Transmit (referred from usart_1.o).
+Dexterous_Hand\Dexterous_Hand.axf: Error: L6218E: Undefined symbol HAL_CAN_ActivateNotification (referred from can.o).
+Dexterous_Hand\Dexterous_Hand.axf: Error: L6218E: Undefined symbol HAL_CAN_AddTxMessage (referred from can.o).
+Dexterous_Hand\Dexterous_Hand.axf: Error: L6218E: Undefined symbol HAL_CAN_ConfigFilter (referred from can.o).
+Dexterous_Hand\Dexterous_Hand.axf: Error: L6218E: Undefined symbol HAL_CAN_GetRxMessage (referred from can.o).
+Dexterous_Hand\Dexterous_Hand.axf: Error: L6218E: Undefined symbol HAL_CAN_Init (referred from can.o).
+Dexterous_Hand\Dexterous_Hand.axf: Error: L6218E: Undefined symbol HAL_CAN_Start (referred from can.o).
+Dexterous_Hand\Dexterous_Hand.axf: Error: L6218E: Undefined symbol HAL_Init (referred from main.o).
+Dexterous_Hand\Dexterous_Hand.axf: Error: L6218E: Undefined symbol HAL_RCC_ClockConfig (referred from main.o).
+Dexterous_Hand\Dexterous_Hand.axf: Error: L6218E: Undefined symbol HAL_RCC_OscConfig (referred from main.o).
+Not enough information to list image symbols.
+Not enough information to list load addresses in the image map.
+Finished: 2 information, 0 warning and 26 error messages.
+"Dexterous_Hand\Dexterous_Hand.axf" - 26 Error(s), 0 Warning(s).
+Target not created.
+Build Time Elapsed:  00:00:00

@@ -1,0 +1,217 @@
+{
+    "name": "空调设置",
+    "code": "ac_setting",
+    "properties": [
+        {
+            "need": 0,
+            "valueType": {
+                "expands": {},
+                "type": "float"
+            },
+            "name": "空调回风口湿度",
+            "expands": {
+                "source": "device",
+                "metrics": [],
+                "type": [
+                    "read",
+                    "report"
+                ]
+            },
+            "id": "Return_air_humidity"
+        },
+        {
+            "need": 0,
+            "valueType": {
+                "expands": {},
+                "type": "float"
+            },
+            "name": "空调回风口温度",
+            "expands": {
+                "source": "device",
+                "metrics": [],
+                "type": [
+                    "read",
+                    "report"
+                ]
+            },
+            "id": "Return_air_temperature"
+        },
+        {
+            "need": 0,
+            "valueType": {
+                "expands": {},
+                "type": "int"
+            },
+            "name": "读空调开关",
+            "expands": {
+                "source": "device",
+                "metrics": [],
+                "type": [
+                    "read",
+                    "report"
+                ]
+            },
+            "id": "READ_ON_OFF"
+        },
+        {
+            "need": 0,
+            "valueType": {
+                "expands": {},
+                "type": "int"
+            },
+            "name": "读温度",
+            "expands": {
+                "source": "device",
+                "metrics": [],
+                "type": [
+                    "read",
+                    "report"
+                ]
+            },
+            "id": "READ_Temperature"
+        },
+        {
+            "need": 0,
+            "valueType": {
+                "expands": {},
+                "type": "int"
+            },
+            "name": "读湿度",
+            "expands": {
+                "source": "device",
+                "metrics": [],
+                "type": [
+                    "read",
+                    "report"
+                ]
+            },
+            "id": "READ_Humidity"
+        },
+        {
+            "need": 0,
+            "valueType": {
+                "expands": {},
+                "type": "int"
+            },
+            "name": "手自动模式",
+            "expands": {
+                "source": "device",
+                "metrics": [],
+                "type": [
+                    "read",
+                    "report"
+                ]
+            },
+            "id": "MANUAL_AUTO"
+        },
+        {
+            "need": 0,
+            "valueType": {
+                "expands": {},
+                "type": "int"
+            },
+            "name": "开关",
+            "expands": {
+                "source": "device",
+                "metrics": [],
+                "type": [
+                    "read",
+                    "report"
+                ]
+            },
+            "id": "openClose"
+        },
+        {
+            "need": 0,
+            "valueType": {
+                "expands": {},
+                "type": "int"
+            },
+            "name": "湿度设定值",
+            "expands": {
+                "source": "device",
+                "metrics": [],
+                "type": [
+                    "read",
+                    "report"
+                ]
+            },
+            "id": "Humidity_setting"
+        },
+        {
+            "need": 0,
+            "valueType": {
+                "expands": {},
+                "type": "int"
+            },
+            "name": "温度设定值",
+            "expands": {
+                "source": "device",
+                "metrics": [],
+                "type": [
+                    "read",
+                    "report"
+                ]
+            },
+            "id": "Temperature_setting"
+        },
+        {
+            "need": 0,
+            "valueType": {
+                "expands": {},
+                "type": "int"
+            },
+            "name": "关灯温度",
+            "expands": {
+                "source": "device",
+                "metrics": [],
+                "type": [
+                    "read",
+                    "report"
+                ]
+            },
+            "id": "TURN_OFF"
+        },
+        {
+            "need": 0,
+            "valueType": {
+                "expands": {},
+                "type": "int"
+            },
+            "name": "开灯温度",
+            "expands": {
+                "source": "device",
+                "metrics": [],
+                "type": [
+                    "read",
+                    "report"
+                ]
+            },
+            "id": "TURN_ON"
+        }
+    ],
+    "actions": [
+        {
+            "output": {
+                "expands": {},
+                "type": "object",
+                "properties": []
+            },
+            "async": false,
+            "need": 0,
+            "inputs": [
+                {
+                    "valueType": {
+                        "expands": {},
+                        "type": "int"
+                    },
+                    "name": "状态",
+                    "id": "state"
+                }
+            ],
+            "name": "开灯温度",
+            "id": "TURN_ON"
+        }
+    ],
+    "events": []
+}

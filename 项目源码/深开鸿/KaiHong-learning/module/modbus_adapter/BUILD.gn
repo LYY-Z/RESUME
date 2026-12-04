@@ -1,0 +1,32 @@
+import("//build/ohos.gni")
+import("../../../plugin.gni")
+
+ohos_shared_library("modbus_adapter") {
+    sources = [
+        "src/modbus_adapter.cpp"
+    ]
+
+    include_dirs = [
+        "include",
+        "${utils_path}/include",
+        "${modbus_service_path}/include",
+        "${third_party_path}/agile_modbus/inc",
+        "${third_party_path}/agile_modbus/examples/common",
+    ]
+
+    external_deps = [
+        "hilog:libhilog",
+        "c_utils:utils",
+        "ipc:ipc_core",
+        "kh_communication_netstack:modbus_service",
+    ]
+
+    use_exceptions = true
+
+    part_name = "kh_edgecomputing_thing_accessmanager_meta"
+    subsystem_name = "kh_edgecomputing"
+}
+
+group("modbus_adapter_target") {
+  deps = [ ":modbus_adapter" ]
+}

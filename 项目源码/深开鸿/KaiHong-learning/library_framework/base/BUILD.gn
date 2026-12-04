@@ -1,0 +1,44 @@
+# Copyright (c) 2025 Shenzhen Kaihong Digital Industry Development Co., Ltd.
+# Licensed under the Apache License, Version 2.0 (the "License")
+
+import("//build/ohos.gni")
+
+# 线程池管理器（动态库）
+ohos_shared_library("libthread_pool_manager") {
+    sources = [
+        "thread_pool/thread_pool_manager.cpp",
+    ]
+    
+    use_exceptions = true
+    
+    include_dirs = [
+        "thread_pool",
+    ]
+    
+    part_name = "kh_edgecomputing_thing_accessmanager_meta"
+    subsystem_name = "kh_edgecomputing"
+}
+
+# 线程池管理器（静态库）
+ohos_static_library("libthread_pool_manager_static") {
+    sources = [
+        "thread_pool/thread_pool_manager.cpp",
+    ]
+    
+    use_exceptions = true
+    
+    include_dirs = [
+        "thread_pool",
+    ]
+    
+    part_name = "kh_edgecomputing_thing_accessmanager_meta"
+    subsystem_name = "kh_edgecomputing"
+}
+
+# 基础设施层目标
+group("base_target") {
+    deps = [
+        ":libthread_pool_manager",
+    ]
+}
+

@@ -1,0 +1,26 @@
+{
+    "name": "配液系统报警",
+    "code": "dosing_alarm",
+    "properties": [
+        {
+            "need": 0,
+            "valueType": {
+                "expands": {},
+                "type": "int"
+            },
+            "name": "报警状态",
+            "expands": {
+                "source": "device",
+                "metrics": [],
+                "type": [
+                    "read",
+                    "report"
+                ]
+            },
+            "id": "ALARM",
+            "desc": "4以上数值表示报警"
+        }
+    ],
+    "actions": [],
+    "events": []
+}

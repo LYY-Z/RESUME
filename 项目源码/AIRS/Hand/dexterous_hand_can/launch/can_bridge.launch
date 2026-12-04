@@ -1,0 +1,9 @@
+<launch>
+    <!-- SocketCAN驱动 - 使用can2接口 -->
+    <node pkg="socketcan_bridge" type="socketcan_bridge_node" name="socketcan_bridge">
+        <param name="can_device" value="can2"/>
+    </node>
+
+    <!-- CAN ROS桥接 -->
+    <node pkg="dexterous_hand_can" type="can_ros_bridge" name="can_ros_bridge" output="screen"/>
+</launch>

@@ -1,0 +1,10 @@
+controllers:
+  Others:
+    t2v: -50.0
+    K_yaw: 4.0
+  WheelVelocityLoop:
+    Kd: 0.0
+    Ki: 10.0
+    Kp: 6.0
+    i_clamp: 1.0
+    o_clamp: 8.0

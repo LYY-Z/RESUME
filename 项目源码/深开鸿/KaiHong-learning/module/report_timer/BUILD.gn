@@ -1,0 +1,30 @@
+import("//build/ohos.gni")
+import("../../../plugin.gni")
+
+ohos_shared_library("libreport_timer") {
+    sources = [
+        "src/property_data.cpp",
+        "src/report_timer.cpp"
+    ]
+
+    include_dirs = [
+        "include",
+        "${utils_path}/include",
+        "${json_path}/include"
+    ]
+
+    external_deps = [
+        "hilog:libhilog",
+        "c_utils:utils",
+        "ipc:ipc_core",
+    ]
+
+    use_exceptions = true
+
+    part_name = "kh_edgecomputing_thing_accessmanager_meta"
+    subsystem_name = "kh_edgecomputing"
+}
+
+group("report_timer_target") {
+  deps = [ ":libreport_timer" ]
+}

@@ -1,0 +1,147 @@
+<launch>
+    <rosparam file="$(find chassis_controller)/config/pid_params.yaml" />
+    <rosparam file="$(find chassis_controller)/config/model_params.yaml" />
+
+    <arg name="chassis_freq" default="100"/>
+    <arg name="arm_freq" default="50"/>
+    <arg name="cmd_freq" default="10"/>
+    <arg name="chassis_mode" default="1"/>
+    <arg name="arm_mode" default="2"/>
+
+    <!-- 公共参数定义（可传入） -->
+    <arg name="left_hand_joint" default="O6"/> <!--  O6\L6\L6P\L7\L10\L20\L21  -->
+    <arg name="right_hand_joint" default="O6"/> <!--  O6\L6\L6P\L7\L10\L20\L21  -->
+    <arg name="left_touch" default="false"/>
+    <arg name="right_touch" default="false"/>
+    <arg name="left_can" default="can0"/>
+    <arg name="right_can" default="can0"/>
+
+    <!-- 底盘电机节点 -->
+    <node name="chassis_node" pkg="my_robot" type="chassis_node" output="screen" respawn="false" respawn_delay="30">
+        <param name="can_interface" value="can2"/>            
+        <param name="publish_freq" value="$(arg chassis_freq)"/>
+        <!-- mode: 0：IMPEDANCE/1：SPEED/2：POSITION -->
+        <param name="mode" value="$(arg chassis_mode)"/>
+        <!-- chassis motor id: 1：front motor/2：left rear motor/3：right rear motor -->
+        <rosparam param="chassis_motors">[1,2,3]</rosparam>
+        <param name="chassis_cmd_topic" value="/chassis_cmd_topic"/>
+        <param name="chassis_state_topic" value="/chassis_state_topic"/>
+    </node>
+
+    <!-- 底盘IMU节点 -->
+    <node pkg="fdilink_ahrs" name="ahrs_driver" type="ahrs_driver" output="screen" >
+        <param name="debug"  value="false"/>
+        <param name="port"  value="/dev/wheeltec_FDI_IMU_GNSS"/>
+        <param name="baud"  value="921600"/>
+        <param name="imu_topic"  value="imu/data"/>
+        <param name="imu_frame"  value="gyro_link"/>
+        <param name="mag_pose_2d_topic"  value="/mag_pose_2d"/>
+        <param name="Euler_angles_pub_"  value="/euler_angles"/>
+        <param name="Magnetic_pub_"  value="/magnetic"/>
+        <param name="gps_topic_" value="/gps/fix"/>
+        <param name="twist_topic_" value="/system_speed"/>
+        <param name="NED_odom_topic_" value="/NED_odometry"/>
+        <param name="device_type"  value="1"/> <!-- 0: origin_data, 1: for single imu or ucar in ROS -->
+    </node>
+
+    <!-- 手臂电机节点 -->
+    <node name="taihu_motor" pkg="taihu_motor" type="dual_forearm_node" output="screen">
+      <param name="can_interface" value="can0"/> 
+      <param name="ctrl_mode" value="$(arg arm_mode)" type="int" />
+      <param name="publish_freq" value="$(arg arm_freq)"/>
+      <rosparam param="left_joints">[11, 12, 13, 14]</rosparam>
+      <rosparam param="left_joint_directions">[-1, 1, -1, -1]</rosparam>
+      <param name="left_joint_cmd_topic" value="/left/Arm/JointCommand"/>
+      <param name="left_joint_state_topic" value="/left/Arm/JointState"/>
+      <rosparam param="right_joints">[15, 16, 17, 18]</rosparam>  
+      <rosparam param="right_joint_directions">[1, -1, 1, 1]</rosparam>    
+      <param name="right_joint_cmd_topic" value="/right/Arm/JointCommand"/>
+      <param name="right_joint_state_topic" value="/right/Arm/JointState"/>
+    </node>
+
+    <!-- 发布质心心节点 -->
+    <node name="kinetic_compensation_node" pkg="arm_controller" type="kinetic_compensation_node.py" output="screen">
+        <param name="model_path" value="$(find mujoco_rl_env)/ballbotgym/assets/uni.urdf" />
+        <param name="freq" value="$(arg arm_freq)" />
+        <param name="arm_joint_num" value="4" />
+        <param name="has_velocity" value="true" />
+    </node>
+
+    <!-- 左手 -->
+    <group ns="left_hand">
+        <node pkg="linker_hand_sdk_ros" type="linker_hand.py" name="linker_hand_sdk" output="screen">
+            <param name="hand_type" type="string" value="left"/>
+            <param name="hand_joint" type="string" value="$(arg left_hand_joint)"/>
+            <param name="touch" type="bool" value="$(arg left_touch)"/>
+            <param name="can" type="string" value="$(arg left_can)"/>
+        </node>
+    </group>
+
+    <!-- 右手 -->
+    <group ns="right_hand">
+        <node pkg="linker_hand_sdk_ros" type="linker_hand.py" name="linker_hand_sdk" output="screen">
+            <param name="hand_type" type="string" value="right"/>
+            <param name="hand_joint" type="string" value="$(arg right_hand_joint)"/>
+            <param name="touch" type="bool" value="$(arg right_touch)"/>
+            <param name="can" type="string" value="$(arg right_can)"/>
+        </node>
+    </group>
+
+    <!-- 手臂执行轨迹节点 -->
+    <node name="arm_trajectory_node" pkg="arm_controller" type="arm_trajectory_node.py" output="screen">
+        <param name="file_dir" value="$(find arm_controller)/config/episodes" />
+        <param name="joint_num" value="4" />
+        <param name="freq" value="$(arg arm_freq)" />
+    </node>
+
+    <!-- 底盘控制节点 -->
+    <node name="arm_compensation_pid_controller_node" pkg="chassis_controller" type="arm_compensation_pid_controller_node" output="screen">
+        <param name="freq" value="$(arg chassis_freq)" />
+        <param name="mode" value="$(arg chassis_mode)" />
+        <!-- 0: IMPEDANCE 1: SPEED 2: POSITION -->
+        <param name="cmd_freq" value="$(arg cmd_freq)" />
+        <param name="cmd_smooth" value="0.25" />
+    </node>
+    
+    
+    <!-- 遥控器节点 -->
+    <node pkg="chassis_controller" type="joystick_node_common.py" name="joystick_node" output="screen">
+        <rosparam file="$(find chassis_controller)/config/ps2.yaml" />
+        <!-- <rosparam file="$(find chassis_controller)/config/xbox.yaml" /> -->
+        <param name="linear_scale" value="0.1" />
+        <param name="angular_scale" value="0.4" />
+        <param name="deadzone" value="0.1" />
+        <param name="debounce" value="0.5" />
+        <param name="boost_duration" value="1.0" />
+        <param name="rate" value="$(arg cmd_freq)" />
+
+        <param name="l1_up"    value="dish_up" />    <!-- L1 + ↑: 拿碟子 -->
+        <param name="l1_down"  value="dish_down" />  <!-- L1 + ↓: 放碟子 -->
+        <param name="l1_left"  value="" />           <!-- L1 + ←:  -->
+        <param name="l1_right" value="" />           <!-- L1 + →:  -->
+        <param name="r1_up"    value="hug" />        <!-- R1 + ↑: 双手拥抱 -->
+        <param name="r1_down"  value="" />           <!-- R1 + ↓:  -->
+        <param name="r1_left"  value="greet" />      <!-- R1 + ←: 挥左手打招呼 -->
+        <param name="r1_right" value="shake" />      <!-- R1 + →: 伸右手握手 -->
+    </node>
+
+    <!-- 眼睛节点 -->
+    <node pkg="eyes" type="eyes.py" name="dual_eyes" output="screen">
+        <param name="port0" value="/dev/left_eye"/>
+        <param name="port1" value="/dev/right_eye"/>
+        <param name="baudrate" value="115200"/>
+        <param name="auto_interval" value="3.0"/>
+
+    </node>
+    
+    <!-- 眼睛节点 -->
+    <node name="head_driver_node" pkg="robot_head_control" type="head_driver_node.py" output="screen">
+        <rosparam command="load" file="$(find robot_head_control)/config/head_control.yaml" />
+    </node>
+    
+    <!-- 灯带节点 -->
+    <node pkg="robot_led_control" type="led_driver_node.py" name="led_driver_node" output="screen">
+        <rosparam command="load" file="$(find robot_led_control)/config/led_control.yaml" />
+    </node>
+
+</launch>

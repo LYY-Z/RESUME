@@ -1,0 +1,5 @@
+powdery_mildew
+black_spot
+anthracnose
+spider_mite
+aphid

@@ -1,0 +1,25 @@
+{
+  "configurations": [
+    {
+      "browse": {
+        "databaseFilename": "${default}",
+        "limitSymbolsToIncludedHeaders": false
+      },
+      "includePath": [
+        "/home/xieyaze/catkin_ws/devel/include/**",
+        "/opt/ros/noetic/include/**",
+        "/home/xieyaze/catkin_ws/src/h1_body_motor/include/**",
+        "/home/xieyaze/catkin_ws/src/h1_taihu_motor/include/**",
+        "/home/xieyaze/catkin_ws/src/inspire_hand/include/**",
+        "/home/xieyaze/catkin_ws/src/h1_inspire_motor/include/**",
+        "/usr/include/**"
+      ],
+      "name": "ROS",
+      "intelliSenseMode": "gcc-x64",
+      "compilerPath": "/usr/bin/gcc",
+      "cStandard": "gnu11",
+      "cppStandard": "c++14"
+    }
+  ],
+  "version": 4
+}

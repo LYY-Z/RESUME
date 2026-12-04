@@ -1,0 +1,75 @@
+<launch>
+    <rosparam file="$(find chassis_controller)/config/pid_params.yaml" />
+    <rosparam file="$(find chassis_controller)/config/model_params.yaml" />
+
+    <arg name="chassis_freq" default="100"/>
+    <arg name="arm_freq" default="50"/>
+    <arg name="cmd_freq" default="10"/>
+    <arg name="chassis_mode" default="1"/>
+    <arg name="arm_mode" default="2"/>
+
+    <!-- 底盘电机节点 -->
+    <node name="chassis_node" pkg="my_robot" type="chassis_node" output="screen" respawn="false" respawn_delay="30">
+            <param name="can_interface" value="can2"/>            
+            <param name="publish_freq" value="$(arg chassis_freq)"/>
+            <!-- mode: 0：IMPEDANCE/1：SPEED/2：POSITION -->
+            <param name="mode" value="$(arg chassis_mode)"/>
+            <!-- chassis motor id: 1：front motor/2：left rear motor/3：right rear motor -->
+            <rosparam param="chassis_motors">[1,2,3]</rosparam>
+            <param name="chassis_cmd_topic" value="/chassis_cmd_topic"/>
+            <param name="chassis_state_topic" value="/chassis_state_topic"/>
+    </node>
+
+    <!-- 底盘IMU节点 -->
+    <node pkg="fdilink_ahrs" name="ahrs_driver" type="ahrs_driver" output="screen" >
+        <param name="debug"  value="false"/>
+        <param name="port"  value="/dev/wheeltec_FDI_IMU_GNSS"/>
+        <param name="baud"  value="921600"/>
+        <param name="imu_topic"  value="imu/data"/>
+        <param name="imu_frame"  value="gyro_link"/>
+        <param name="mag_pose_2d_topic"  value="/mag_pose_2d"/>
+        <param name="Euler_angles_pub_"  value="/euler_angles"/>
+        <param name="Magnetic_pub_"  value="/magnetic"/>
+        <param name="gps_topic_" value="/gps/fix"/>
+        <param name="twist_topic_" value="/system_speed"/>
+        <param name="NED_odom_topic_" value="/NED_odometry"/>
+        <param name="device_type"  value="1"/> <!-- 0: origin_data, 1: for single imu or ucar in ROS -->
+    </node>
+
+    <!-- 底盘控制节点 -->
+    <node name="pid_controller_node" pkg="chassis_controller" type="pid_controller_node" output="screen">
+        <param name="freq" value="$(arg chassis_freq)" />
+        <param name="mode" value="$(arg chassis_mode)" />
+        <!-- 0: IMPEDANCE 1: SPEED 2: POSITION -->
+        <param name="cmd_freq" value="$(arg cmd_freq)" />
+        <param name="cmd_smooth" value="0.25" />
+    </node>
+    
+    <!-- 遥控器节点 -->
+    <node pkg="chassis_controller" type="joystick_node_common.py" name="joystick_node" output="screen">
+        <rosparam file="$(find chassis_controller)/config/ps2.yaml" />
+        <!-- <rosparam file="$(find chassis_controller)/config/xbox.yaml" /> -->
+        <param name="linear_scale" value="0.2" />
+        <param name="angular_scale" value="0.8" />
+        <param name="deadzone" value="0.1" />
+        <param name="rate" value="$(arg cmd_freq)"  />
+    </node>
+
+    <!-- 眼睛节点 -->
+    <node pkg="eyes" type="eyes.py" name="dual_eyes" output="screen">
+        <param name="port0" value="/dev/left_eye"/>
+        <param name="port1" value="/dev/right_eye"/>
+        <param name="baudrate" value="115200"/>
+        <param name="auto_interval" value="3.0"/>
+
+    </node>
+    
+    <node name="head_driver_node" pkg="robot_head_control" type="head_driver_node.py" output="screen">
+        <rosparam command="load" file="$(find robot_head_control)/config/head_control.yaml" />
+    </node>
+    
+    <node pkg="robot_led_control" type="led_driver_node.py" name="led_driver_node" output="screen">
+        <rosparam command="load" file="$(find robot_led_control)/config/led_control.yaml" />
+    </node>
+
+</launch>

@@ -1,0 +1,47 @@
+{
+  "name": "test-frontend-ui",
+  "timestamp": "2026-05-08T18:44:52",
+  "passed": true,
+  "checks": [
+    {
+      "name": "index versioned script",
+      "passed": true,
+      "detail": "index.html app.js version"
+    },
+    {
+      "name": "agent-lab versioned script",
+      "passed": true,
+      "detail": "agent-lab.html script version"
+    },
+    {
+      "name": "learning status rehydration guard",
+      "passed": true,
+      "detail": "agent-lab.js contains system_status learning_status handling"
+    },
+    {
+      "name": "empty detection helper guard",
+      "passed": true,
+      "detail": "agent-lab.js contains empty detection injection path"
+    },
+    {
+      "name": "music play protocol guard",
+      "passed": true,
+      "detail": "app.js manual play sequence"
+    },
+    {
+      "name": "music stop protocol guard",
+      "passed": true,
+      "detail": "app.js manual stop sequence"
+    },
+    {
+      "name": "served index page",
+      "passed": true,
+      "detail": "http://127.0.0.1:8000/index.html"
+    },
+    {
+      "name": "served agent-lab page",
+      "passed": true,
+      "detail": "http://127.0.0.1:8000/agent-lab.html"
+    }
+  ]
+}
