@@ -1985,3 +1985,143 @@ vTaskDelayUntil（精确周期）：
 | B站"STM32入门100步" | 视频 | 适合完全新手 |
 
 ---
+
+## 二十二、CMSIS-RTOSv2 与协作式调度（新版简历新增）
+
+> 📌 **新版简历**：VLAI 底盘使用 SysTick 协作式调度器（8 任务/3ms），智能园艺使用 CMSIS-RTOSv2（采集/通信/控制三任务架构）。
+
+### CMSIS-RTOSv2 是什么
+
+CMSIS-RTOSv2 是 ARM 制定的**RTOS API 标准**，不绑定具体 RTOS。FreeRTOS、RTX、LiteOS-M 只要实现了 CMSIS-RTOSv2 接口，应用代码就可以无缝迁移。
+
+```c
+#include "cmsis_os2.h"
+
+// CMSIS-RTOSv2 通用 API（底层 RTOS 可以是 FreeRTOS/LiteOS-M/RTX）
+osThreadNew(TaskFunc, NULL, NULL);        // 创建任务（等价于 xTaskCreate）
+osMutexAcquire(mutex_id, osWaitForever);  // 获取互斥锁
+osEventFlagsSet(evt_id, FLAG_READY);      // 设置事件标志
+osDelay(1000);                             // 延时（等价于 vTaskDelay）
+```
+
+**和直接调用 FreeRTOS API 的区别**：
+- 直接调 `xTaskCreate` → 绑死 FreeRTOS，换 RTOS 要改代码
+- 调 `osThreadNew` → 任何支持 CMSIS-RTOSv2 的 RTOS 都能跑
+
+本项目智能园艺中，Hi3861 运行 OpenHarmony LiteOS-M，但应用代码使用的是 CMSIS-RTOSv2 API——这意味着同样的采集/通信/控制三任务代码可以直接在 FreeRTOS 上编译运行。
+
+### 协作式调度 vs 抢占式调度
+
+| | 协作式（本项目 VLAI） | 抢占式（FreeRTOS） |
+|------|----------|---------|
+| 切换时机 | 任务主动 yield/返回 | 高优先级就绪立即抢占 |
+| 实时性 | 差（一个任务卡住全卡） | 好 |
+| 实现复杂度 | 极低（~200 行 C） | 高（完整 RTOS 内核） |
+| RAM 占用 | < 1KB | 5~20KB |
+| 适用场景 | 任务固定周期、可靠 | 事件驱动、异步 |
+
+### 协作式调度器最小实现
+
+```c
+// 基于 SysTick 的协作式调度器（~100 行）
+#define MAX_TASKS 8
+
+typedef struct {
+    void (*func)(void);   // 任务函数
+    uint32_t period_ms;   // 周期
+    uint32_t last_run;    // 上次运行时间
+} Task_t;
+
+Task_t tasks[MAX_TASKS];
+uint8_t task_count = 0;
+
+void Scheduler_Init(void) {
+    SysTick_Config(SystemCoreClock / 1000);  // 1ms tick
+}
+
+void Scheduler_Run(void) {
+    uint32_t now = HAL_GetTick();
+    for (int i = 0; i < task_count; i++) {
+        if (now - tasks[i].last_run >= tasks[i].period_ms) {
+            tasks[i].func();                    // 任务自己返回/yield
+            tasks[i].last_run = now;
+        }
+    }
+    __WFI();  // 无任务时休眠
+}
+```
+
+---
+
+## 二十三、四模式状态机设计（新版简历新增）
+
+> 📌 **新版简历 VLAI 底盘使用四模式状态机**（保护/遥控/键盘/自主），比旧版三模式多了键盘调试模式。
+
+### 四模式状态转移图
+
+```
+      上电
+       ↓
+   [保护模式] ←────────────────────┐
+       │ RC信号正常                │ 通信中断
+       ↓                          │
+   [遥控模式] ──→ 拨到自主档 ──→ [自主模式]
+       │          ← 人工接管 ←──     │
+       │                          │
+       └──→ [键盘模式] ←── 上位机指令 ──┘
+              (调试用)
+```
+
+### 键盘模式的工程价值
+
+面试官常问"为什么要加键盘模式？"——真机调试时遥控器不一定在手边（被借走、电池没电），但上位机键盘永远可用。键盘模式接收 ASCII 指令（w/a/s/d/空格），映射为速度指令后与自主模式共用同一套速度闭环。通信中断后自动切保护模式，安全性等价于遥控模式。
+
+### 状态机伪代码
+
+```c
+void StateMachine_Update(void) {
+    bool rc_ok = (now - last_rc_tick < 200);
+    bool cmd_ok = (now - last_cmd_tick < 500);
+    
+    if (!rc_ok && !cmd_ok) { mode = MODE_SAFE; return; }  // 通信全断→停车
+    
+    switch (mode) {
+    case MODE_SAFE:   if (rc_ok) mode = MODE_RC; break;
+    case MODE_RC:     if (!rc_ok) mode = MODE_SAFE; break;
+    case MODE_AUTO:   if (!cmd_ok) mode = MODE_SAFE; break;
+    case MODE_KEYBOARD: if (!cmd_ok) mode = MODE_SAFE; break;
+    }
+}
+```
+
+---
+
+## 二十四、BMI088 IMU + CMSIS-DSP 卡尔曼滤波（新版简历新增）
+
+> 📌 **新版简历 VLAI 底盘使用 SPI DMA 驱动 BMI088，基于 CMSIS-DSP 实现 2 阶卡尔曼滤波融合车身姿态**。
+
+### BMI088 特性
+
+BMI088 是 Bosch 高性能六轴 IMU，加速度计和陀螺仪是芯片内两个独立 Die：
+
+| 参数 | 加速度计 | 陀螺仪 |
+|------|---------|--------|
+| 量程 | ±24g | ±2000°/s |
+| 接口 | SPI Mode 3 | SPI Mode 3 |
+| 抗振性 | **极强**（远优于 MPU6050） | — |
+
+**为什么选 BMI088 而非 MPU6050**：电机运行产生的高频振动下，MPU6050 的加速度计读数完全被噪声淹没，而 BMI088 的抗振设计能在振动中保持可用数据。
+
+### CMSIS-DSP 加速
+
+CMSIS-DSP 是 ARM 对 Cortex-M 系列深度优化的 DSP 库，使用 M4/M7 的 SIMD 和 FPU 硬件加速。2 阶卡尔曼滤波中的矩阵运算（2×2 矩阵乘法）在 M7 的 FPU 上仅需约 5μs。
+
+### 2 阶卡尔曼滤波
+
+2 阶的状态向量 = [角度, 陀螺偏置]。只估计一个轴的角度（如 pitch），三个轴分别跑三个独立的 2 阶卡尔曼——比一个 6 阶卡尔曼高效得多。定位误差从纯编码器里程计的 5~8% 降低到 < 2% 累计里程。
+
+### 面试追问：2 阶卡尔曼 vs 6 阶 / 9 阶
+
+高阶卡尔曼的协方差矩阵计算是 O(n³)——6 阶是 2 阶的 27 倍计算量。底盘姿态只需角度+偏置两个状态，"够用就好"是嵌入式选型的第一原则。
+
+---

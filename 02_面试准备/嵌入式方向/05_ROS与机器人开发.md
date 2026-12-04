@@ -1548,3 +1548,102 @@ A：真正麻烦的是通信语义和系统行为变化，不是把 `ros::NodeHa
 | ROS Navigation 文档 | 网站 | wiki.ros.org/navigation |
 | ROS2 官方文档 | 网站 | docs.ros.org/en/humble |
 | 《机器人操作系统 ROS2 实践》| 书籍 | 国内较新的ROS2书 |
+
+---
+
+## MuJoCo 物理引擎仿真（新版简历新增）
+
+> 📌 **新版简历 VLAI 机械臂基于 MuJoCo 搭建仿真环境验证运动学算法正确性**。
+
+### MuJoCo vs Gazebo
+
+| | MuJoCo | Gazebo |
+|------|--------|--------|
+| 接触动力学 | **精确**（凸优化求解器） | 粗糙（ODE/Bullet 近似） |
+| 仿真速度 | **快 3~5 倍** | 慢 |
+| 模型格式 | MJCF（XML） | URDF/SDF |
+| 适用场景 | 机器人控制、强化学习 | ROS 集成、完整仿真 |
+| 开发者 | DeepMind | Open Robotics |
+
+### 基本仿真流程
+
+```cpp
+#include <mujoco/mujoco.h>
+
+// 1. 加载模型
+mjModel* m = mj_loadXML("7dof_arm.xml", NULL, NULL, 0);
+mjData* d = mj_makeData(m);
+
+// 2. 仿真循环
+while (d->time < 2.0) {
+    // 设置控制信号（如 IK 解算出的关节角度）
+    for (int i = 0; i < 7; i++) d->ctrl[i] = q_target[i];
+    
+    mj_step(m, d);  // 步进仿真
+    
+    // 读取末端位置验证精度
+    printf("End-effector: %.4f, %.4f, %.4f\n", 
+           d->site_xpos[0], d->site_xpos[1], d->site_xpos[2]);
+}
+mj_deleteData(d);
+mj_deleteModel(m);
+```
+
+---
+
+## Orocos KDL 动力学与 SVD 逆运动学（新版简历新增）
+
+> 📌 **新版简历 VLAI 机械臂使用 Orocos KDL 实现前馈补偿，使用 SVD 阻尼最小二乘法求解逆运动学**。
+
+### KDL 动力学前馈补偿
+
+PID 反馈是被动的——误差产生后才纠正。KDL 前馈提前计算三项补偿力矩：
+
+| 补偿类型 | 原理 | 效果 |
+|------|------|------|
+| **重力补偿** | 根据当前关节角计算各关节重力力矩 | 机械臂水平伸展时自动加大力矩 |
+| **科氏力补偿** | 多关节同时运动时产生的耦合惯性力 | 高速运动时不相干扰 |
+| **摩擦力补偿** | tanh 函数建模库仑+粘滞摩擦 | 消除启动时的静摩擦死区 |
+
+前馈提供"正确答案的预估值"，PID 只修正预测误差——跟踪精度从毫米级提升到亚毫米级。
+
+### SVD 阻尼最小二乘逆运动学
+
+七自由度机械臂的雅可比矩阵是 6×7（6 维任务 × 7 维关节），不是方阵，不能直接求逆。
+
+**伪逆（Moore-Penrose）**：Δq = Jᵀ(J·Jᵀ)⁻¹ Δx。奇异点附近 J·Jᵀ 的特征值→0，求逆时数值爆炸。
+
+**阻尼最小二乘（DLS）**：Δq = Jᵀ(J·Jᵀ + λ²I)⁻¹ Δx。λ 在"精确跟踪"和"数值稳定"之间折中——远离奇异点时 λ 小，接近奇异点时 λ 大。
+
+**为什么用 SVD**：SVD 分解直接给出奇异值 σᵢ。条件数 κ = σ_max / σ_min 是判断奇异性的直观指标。σ_min 太小 → 接近奇异点 → 增大 λ。
+
+### 查表预计算优化
+
+IK 计算耗时 2~5ms，VR 遥操作需要 100Hz 响应。将工作空间离散化为 3D 栅格，离线预计算每个格点的 IK 解存入 hashmap。运行时查表命中 < 0.01ms，未命中回退实时求解。
+
+---
+
+## ROS dynamic_reconfigure 动态参数（新版简历新增）
+
+> 📌 **新版简历 AIRS 平衡控制使用 ROS 动态参数服务在线整定 PID 参数**。
+
+### 和 ROS Service 的区别
+
+| | ros::Service | dynamic_reconfigure |
+|------|-------------|-------------------|
+| 触发 | `rosservice call` 手动敲命令 | rqt GUI 拖动滑块 |
+| 速度 | 每次 ~1 秒 | **实时拖动即生效** |
+| 可视化 | 无 | rqt_reconfigure 图形界面 |
+| 适用 | 离散/偶尔变更 | 连续/高频参数整定 |
+
+### 实现要点
+
+1. 编写 `.cfg` 文件声明参数（Python 语法，定义参数名/类型/范围/默认值）
+2. `CMakeLists.txt` 中调用 `generate_dynamic_reconfigure_options()`
+3. 编译后自动生成 `XXXConfig.h` 头文件
+4. C++ 服务端继承 `dynamic_reconfigure::Server<XXXConfig>` 并设置回调
+5. 运行时用 `rosrun rqt_reconfigure rqt_reconfigure` 打开 GUI 拖动调参
+
+### 面试追问：为什么不直接写 dead_reckoning 把参数写死在代码里？
+
+因为 PID 参数不是算出来的——是**试出来的**。物理仿真和真实硬件总有差异，最终的参数整定必须在实机上完成。dynamic_reconfigure 把"改参数→重编译→重烧录→重测"的 5 分钟循环缩短为"拖滑块→秒级见效"，是机器人调试效率的关键工具。

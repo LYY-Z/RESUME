@@ -1,6 +1,6 @@
 # 03_项目文档 · 导航总览
 
-本目录为简历中**5 个项目**的深度技术文档与面试拷打题。每个项目对应**嵌入式软件开发岗**和 **C++ 开发岗**两套视角，所有内容都对齐 [`01_简历/嵌入式软件开发岗_简历.md`](../01_简历/嵌入式软件开发岗_简历.md) 与 [`01_简历/C++开发岗_简历.md`](../01_简历/C++开发岗_简历.md) 中描述的工作内容。
+本目录为简历中**6 个项目**的深度技术文档与面试拷打题。每个项目对应**嵌入式软件开发岗**和 **C++ 开发岗**两套视角，所有内容都对齐 [`01_简历/嵌入式软件开发岗_简历.md`](../01_简历/嵌入式软件开发岗_简历.md) 与 [`01_简历/C++开发岗_简历.md`](../01_简历/C++开发岗_简历.md) 中描述的工作内容。
 
 ---
 
@@ -66,8 +66,9 @@
 | P1 AIRS 球形机器人 | STM32 固件、CAN/SC09 通信、Linux SocketCAN、实时调度、OTA、状态机、可靠性设计 | RAII 封装 CAN、PID 控制器、ROS 节点、pluginlib、pybind11、GTest | P1 目录 `01-04` |
 | P2 VLAI 机械臂与底盘 | STM32H7、RTOS 任务、CAN/串口、电机控制、底盘运动学、双 IMU 融合 | SDK 架构、多线程、智能指针、工厂/策略模式、CMake、ASan/Valgrind | P2 目录 `01-04` |
 | P3 RoboMaster 英雄机器人 | FreeRTOS、双 CAN、电机闭环、云台控制、发射机构、USB CDC 调参、看门狗 | 控制算法封装、通信协议、调试工具链、嵌入式 C/C++ 工程实践 | P3 目录 `01-04` |
-| P4 OpenHarmony 智能园艺 | Hi3861、HDF 驱动、Buildroot、设备树、V4L2、RKNN、MQTT、Docker | NPU 推理流水线、多智能体、异步服务、消息队列、工程化部署 | P4 目录 `01-04` |
+| P4 OpenHarmony 智能园艺 | Hi3861、CMSIS-RTOSv2、Buildroot、设备树、V4L2、RKNN、LangGraph、RAG、Docker | NPU 推理流水线、多智能体、异步服务、消息队列、工程化部署 | P4 目录 `01-04` |
 | P5 智能车自主导航 | 串口驱动、IMU/激光雷达、udev、EKF 融合、Nav2、系统联调 | ROS2 C++ 节点、生命周期、tf2、pluginlib、Eigen、性能调试 | P5 目录 `01-04` |
+| P6 深开鸿 Kaihong Meta | OpenHarmony、BaseDeviceHandler 插件框架、ThreadPoolManager、Modbus/S7 PLC/MQTT/libuv UDP/Softbus 协议适配、GN 构建 | C++17、模板方法模式、RAII、智能指针、atomic、优先级队列、事件循环 | P6 目录 `01-02`（仅嵌入式） |
 
 ---
 
@@ -128,6 +129,15 @@
 | C++ 技术细节 | [P5_智能车自主导航/03_C++技术细节文档.md](P5_智能车自主导航/03_C++技术细节文档.md) |
 | C++ 面试准备 | [P5_智能车自主导航/04_C++面试准备文档.md](P5_智能车自主导航/04_C++面试准备文档.md) |
 
+### P6 · 深开鸿 Kaihong Meta（深圳开鸿数字产业发展有限公司实习）
+
+> 关键词：OpenHarmony、BaseDeviceHandler 插件框架、ThreadPoolManager、Snap7 S7 PLC、Modbus RTU/TCP、MQTT IOTA、libuv UDP、Softbus 分布式、GN+Ninja
+
+| 文档 | 链接 |
+|---|---|
+| 嵌入式技术细节 | [P6_深开鸿KaihongMeta/01_嵌入式技术细节文档.md](P6_深开鸿KaihongMeta/01_嵌入式技术细节文档.md) |
+| 嵌入式面试准备 | [P6_深开鸿KaihongMeta/02_嵌入式面试准备文档.md](P6_深开鸿KaihongMeta/02_嵌入式面试准备文档.md) |
+
 ---
 
 ## 项目与简历经历对照
@@ -139,6 +149,7 @@
 | P3 | RoboMaster 英雄机器人电控系统 | RoboMaster 英雄机器人电控系统 |
 | P4 | 基于 OpenHarmony 的智能园艺系统 | 基于 OpenHarmony 的智能园艺系统 |
 | P5 | 智能车自主导航系统 | 智能车自主导航系统 |
+| P6 | 深开鸿 Kaihong Meta | 深开鸿 Kaihong Meta |
 
 ---
 

@@ -2413,3 +2413,107 @@ static int my_remove(struct platform_device *pdev) {
 | kernel.org Documentation/driver-api | 官方文档 | 权威，英文 |
 | elixir.bootlin.com | 网站 | 在线搜索内核源码 |
 | GitHub: torvalds/linux | 源码 | 看内核驱动实现 |
+
+---
+
+## mmap 零拷贝字符设备驱动（新版简历新增）
+
+> 📌 **新版简历**：AIRS 项目在 RK3588 平台开发机器人状态字符设备驱动，通过 mmap 将关节角度、IMU 姿态等数据以共享内存暴露到用户空间，支持多进程零拷贝并发读取。结合 udev 与 systemd 实现设备节点自动创建与开机初始化。
+
+### read/write vs mmap 数据路径对比
+
+```
+read() 路径（有拷贝）：
+  内核缓冲区 ──copy_to_user()──→ 用户缓冲区
+  每次 read 都要拷贝一次，10 个进程 × 100Hz × 200 bytes = 200KB/s 拷贝开销
+
+mmap() 路径（零拷贝）：
+  内核物理页 ──页表映射──→ 用户虚拟地址
+  用户直接通过指针访问，无系统调用、无拷贝
+  初始化时 mmap 一次，后续读操作 = 普通内存访问
+```
+
+### 为什么用 mmap 而不是 read
+
+本项目的数据是**高频持续写入、多进程只读**的场景——实时控制线程每毫秒更新一次关节角度和 IMU 数据，多个监控/可视化进程需要同时读取。read() 的问题不是速度慢，而是**每进程每次读都要拷贝一遍**。mmap 让所有进程共享同一块物理内存页，读取零开销。
+
+### 驱动侧 mmap 实现
+
+```c
+static int robot_state_mmap(struct file *filp, struct vm_area_struct *vma) {
+    struct robot_state_dev *dev = filp->private_data;
+    unsigned long pfn = virt_to_phys(dev->shared_buf) >> PAGE_SHIFT;
+    unsigned long size = vma->vm_end - vma->vm_start;
+    
+    // 将内核物理内存映射到用户虚拟地址空间
+    if (remap_pfn_range(vma, vma->vm_start, pfn, size, vma->vm_page_prot))
+        return -EAGAIN;
+    
+    return 0;
+}
+
+static const struct file_operations robot_state_fops = {
+    .owner = THIS_MODULE,
+    .open  = robot_state_open,
+    .mmap  = robot_state_mmap,  // 核心：提供 mmap 能力
+};
+```
+
+### 用户侧使用
+
+```c
+int fd = open("/dev/robot_state", O_RDONLY);
+// 映射内核共享内存（只读），大小 = 一页 4096 bytes
+RobotState* state = mmap(NULL, 4096, PROT_READ, MAP_SHARED, fd, 0);
+// 此后直接读，零拷贝
+printf("Pitch: %.2f, Roll: %.2f\n", state->pitch, state->roll);
+```
+
+### 多进程并发读的安全性
+
+每个进程独立 mmap → 各自独立的虚拟地址 → 指向同一块物理页。进程 A 读不影响进程 B，因为所有进程都是只读。数据一致性由控制线程的写入保证——写入是原子的（单次 `memcpy` 或结构体赋值），读者要么读到完整旧数据，要么读到完整新数据，不会读到"半新旧"的撕裂值。
+
+---
+
+## udev + systemd 设备节点自动创建与开机初始化（新版简历新增）
+
+> 📌 **新版简历 AIRS 使用 udev + systemd 实现驱动加载后自动创建设备节点并开机启动**。
+
+### 完整自动初始化流程
+
+```
+开机上电
+  → udev 检测到 CAN 控制器硬件（platform device）
+  → udev 自动加载 can_ctrl_driver.ko（匹配 MODALIAS）
+  → 驱动加载 → class_create + device_create → 自动创建 /dev/robot_state
+  → udev 触发规则 → 设置设备权限 0666
+  → systemd 启动 can-ctrl.service → 启动控制线程 + 开始 mmap
+```
+
+### udev 规则
+
+```bash
+# /etc/udev/rules.d/99-robot-state.rules
+SUBSYSTEM=="robot", KERNEL=="robot_state", MODE="0666"
+```
+
+### systemd 服务
+
+```ini
+# /etc/systemd/system/can-ctrl.service
+[Unit]
+Description=Robot State CAN Controller
+After=multi-user.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/can_ctrl_daemon
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+```
+
+### 为什么用 udev+systemd 而不是启动脚本
+
+启动脚本需要在 `/etc/rc.local` 里写死设备路径，设备插拔后路径可能变化。udev 按设备属性匹配（不依赖路径），设备热插拔时自动重加载。systemd 提供依赖管理（等 udev 创建完节点再启动服务）和自动重启（进程崩溃自动拉起）。

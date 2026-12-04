@@ -2048,3 +2048,70 @@ epoll 没有这些限制：
 | 《Linux多线程服务端编程》(陈硕) | 书籍 | C++多线程实践，国内最好 |
 | B站"黑马程序员Linux系统编程" | 视频 | 系统全面，中文 |
 | man 手册 | 本地命令 | `man 2 epoll_wait` 等 |
+
+---
+
+## 模板方法模式与插件框架设计（新版简历新增）
+
+> 📌 **新版简历**：开鸿实习基于 BaseDeviceHandler 插件框架开发设备接入插件。框架使用模板方法模式定义标准化生命周期。
+
+### 模板方法模式
+
+模板方法模式（Template Method Pattern）：父类定义算法骨架（步骤顺序），子类负责填充具体步骤。
+
+```
+传统方式（每个插件自己写 Init）：
+  插件A: 创建线程→注册命令→初始化硬件→设置轮询→启动调度器
+  插件B: 创建线程→注册命令→初始化硬件→设置轮询→启动调度器
+  （每段 200 行，10 个插件 = 2000 行重复代码）
+
+框架方式（BaseDeviceHandler 统一 Init）：
+  Init() { 创建线程池 → OnInit(子类) → 加入调度表 → 启动调度器 }
+  OnInit() { 子类只写：注册命令 + 初始化硬件 + 设置轮询函数 }
+  （每段 50 行，10 个插件 = 500 行业务代码）
+```
+
+### 面试追问：模板方法 vs 策略模式
+
+模板方法用**继承**（子类覆写钩子方法），策略模式用**组合**（传入策略对象）。模板方法适合"流程固定、细节可变"——如插件生命周期 Init→Run→Release 是固定的，但具体业务不同。策略模式适合"算法可替换"——如排序算法可换（快排/归并/冒泡），但排序的输入输出接口不变。
+
+---
+
+## GN + Ninja 构建系统（新版简历新增）
+
+> 📌 **新版简历开鸿实习使用 GN+Ninja 构建系统**。
+
+### GN vs CMake vs Makefile
+
+| | GN | CMake | Makefile |
+|------|-----|------|---------|
+| 作用 | 生成 Ninja | 生成 Makefile/Ninja | 直接执行 |
+| 语法 | Python-like 函数调用 | 自创命令式 DSL | Shell + 宏 |
+| 依赖处理 | 自动精确（全局依赖图） | 需手动 PUBLIC/PRIVATE | 手动写 |
+| 并行编译 | Ninja 原生，快 | 需配置 | 需 `-jN` |
+| OpenHarmony | ✅ 官方标准 | ❌ | ❌ |
+
+### GN 构建文件示例
+
+```gn
+# 插件编译配置 (BUILD.gn)
+ohos_shared_library("libframework_weather_station") {
+    sources = [ "src/weather_station_handler.cpp" ]
+    include_dirs = [ "include" ]
+    
+    deps = [
+        "../device_handler:libbase_device_handler",  # 依赖框架
+    ]
+    
+    external_deps = [ "hilog:libhilog" ]
+    
+    subsystem_name = "edgecompute"    # 子系统归属
+    part_name = "thingaccessmanager"  # 部件归属
+}
+```
+
+### 关键概念
+
+- **subsystem_name + part_name**：OpenHarmony 组件归属，决定编译产物安装位置
+- **ohos_shared_library**：编译为 .so 动态库（插件由平台 dlopen 加载）
+- **deps vs external_deps**：deps 引用项目内目标，external_deps 引用系统组件
