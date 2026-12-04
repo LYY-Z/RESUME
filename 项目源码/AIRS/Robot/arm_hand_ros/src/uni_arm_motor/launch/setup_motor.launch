@@ -1,0 +1,9 @@
+<launch>
+
+    <group if="1">
+        <node name="taihu_motor" pkg="taihu_motor" type="setup_motor" output="screen" respawn="false" respawn_delay="30">
+        </node>
+    </group>
+
+</launch>
+

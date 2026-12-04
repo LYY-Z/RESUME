@@ -1,0 +1,4 @@
+rospkg
+pyqt5
+pyqtchart
+pynput

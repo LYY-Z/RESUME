@@ -1,0 +1,9 @@
+float64 p
+float64 i
+float64 d
+float64 i_clamp
+float64 o_clamp
+int32 mode
+---
+bool success
+string message

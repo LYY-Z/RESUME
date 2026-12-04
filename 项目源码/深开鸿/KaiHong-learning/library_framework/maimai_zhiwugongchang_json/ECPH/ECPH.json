@@ -1,0 +1,42 @@
+{
+    "name": "ECPH",
+    "code": "ecph",
+    "properties": [
+        {
+            "need": 0,
+            "valueType": {
+                "expands": {},
+                "type": "double"
+            },
+            "name": "EC",
+            "expands": {
+                "source": "device",
+                "metrics": [],
+                "type": [
+                    "read",
+                    "report"
+                ]
+            },
+            "id": "EC"
+        },
+        {
+            "need": 0,
+            "valueType": {
+                "expands": {},
+                "type": "double"
+            },
+            "name": "PH",
+            "expands": {
+                "source": "device",
+                "metrics": [],
+                "type": [
+                    "read",
+                    "report"
+                ]
+            },
+            "id": "PH"
+        }
+    ],
+    "actions": [],
+    "events": []
+}

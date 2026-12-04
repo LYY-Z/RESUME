@@ -1,0 +1,209 @@
+H:\Miniconda39\envs\plant2\Lib\site-packages\pygame\pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_stream, resource_exists
+pygame 2.5.2 (SDL 2.28.3, Python 3.11.15)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+2026-05-09 10:53:52,302 [INFO] ============================================================
+2026-05-09 10:53:52,302 [INFO]   Smart Plant System - Server (ZhipuAI + Voice)
+2026-05-09 10:53:52,302 [INFO] ============================================================
+2026-05-09 10:53:52,339 [INFO] Playing music: F:\smart_plant\smart_plant_system2\server\music\calm.mp3 (loops=0)
+2026-05-09 10:53:52,354 [INFO] [LangGraph] Graph compiled successfully
+2026-05-09 10:53:52,354 [INFO] [PlantAgentSystem] Initialized in LangGraph multi-agent mode
+2026-05-09 10:53:52,372 [INFO] server listening on 0.0.0.0:8765
+2026-05-09 10:53:52,372 [INFO] WebSocket Server started on ws://0.0.0.0:8765
+2026-05-09 10:53:52,551 [INFO] [MemoryStore] PostgreSQL connected
+2026-05-09 10:53:52,619 [INFO] connection open
+2026-05-09 10:53:52,619 [INFO] WebSocket client connected. Total: 1
+2026-05-09 10:53:52,619 [INFO] [System] Status(client_register): agent=True mode=langgraph db=True embedder=False
+2026-05-09 10:53:52,694 [INFO] connection open
+2026-05-09 10:53:52,694 [INFO] WebSocket client connected. Total: 2
+2026-05-09 10:53:52,694 [INFO] [System] Status(client_register): agent=True mode=langgraph db=True embedder=False
+2026-05-09 10:53:52,697 [INFO] [System] Status(get_state): agent=True mode=langgraph db=True embedder=False
+2026-05-09 10:53:53,657 [INFO] connection open
+2026-05-09 10:53:53,658 [INFO] WebSocket client connected. Total: 3
+2026-05-09 10:53:53,658 [INFO] [System] Status(client_register): agent=True mode=langgraph db=True embedder=False
+2026-05-09 10:53:53,660 [INFO] [System] Status(get_state): agent=True mode=langgraph db=True embedder=False
+2026-05-09 10:53:53,688 [INFO] connection open
+2026-05-09 10:53:53,688 [INFO] WebSocket client connected. Total: 4
+2026-05-09 10:53:53,688 [INFO] [System] Status(client_register): agent=True mode=langgraph db=True embedder=False
+2026-05-09 10:53:53,715 [INFO] [System] Status(get_state): agent=True mode=langgraph db=True embedder=False
+2026-05-09 10:53:54,366 [INFO] TCP Server started on 0.0.0.0:5000
+2026-05-09 10:53:54,477 [INFO] TCP Client connected: ('127.0.0.1', 55389)
+2026-05-09 10:53:54,502 [INFO] connection failed (400 Bad Request)
+2026-05-09 10:53:54,503 [INFO] connection closed
+2026-05-09 10:53:59,604 [INFO] PyTorch version 2.11.0 available.
+2026-05-09 10:54:00,264 [INFO] HTTP Request: HEAD https://huggingface.co/BAAI/bge-large-zh-v1.5/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-05-09 10:54:00,294 [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/BAAI/bge-large-zh-v1.5/79e7739b6ab944e86d6171e44d24c997fc1e0116/config.json "HTTP/1.1 200 OK"
+2026-05-09 10:54:00,299 [INFO] TCP Client connected: ('127.0.0.1', 55398)
+2026-05-09 10:54:00,301 [INFO] TCP Client connected: ('127.0.0.1', 55399)
+2026-05-09 10:54:00,303 [INFO] Raw JSON received: {"type": "sensor", "data": {"soil_moisture": 45, "air_temp": 26.0, "air_humidity": 65.0, "light_intensity": 800, "watering": false, "scenario": "正常生长周期", "scene_desc": "植物处于健康生长状态，传感器数据正常"}}
+2026-05-09 10:54:00,303 [INFO] Sensor data updated: {'soil_moisture': 45, 'air_temp': 26.0, 'air_humidity': 65.0, 'light_intensity': 800, 'watering': False, 'scenario': '正常生长周期', 'scene_desc': '植物处于健康生长状态，传感器数据正常', 'timestamp': 1778295240.3034372}
+2026-05-09 10:54:00,536 [INFO] HTTP Request: HEAD https://huggingface.co/BAAI/bge-large-zh-v1.5/resolve/main/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-05-09 10:54:00,537 [WARNING] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-05-09 10:54:00,573 [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/BAAI/bge-large-zh-v1.5/79e7739b6ab944e86d6171e44d24c997fc1e0116/tokenizer_config.json "HTTP/1.1 200 OK"
+2026-05-09 10:54:00,823 [INFO] HTTP Request: GET https://huggingface.co/api/models/BAAI/bge-large-zh-v1.5/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-05-09 10:54:01,080 [INFO] HTTP Request: GET https://huggingface.co/api/models/BAAI/bge-large-zh-v1.5/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-05-09 10:54:01,390 [INFO] HTTP Request: HEAD https://huggingface.co/BAAI/bge-large-zh-v1.5/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-05-09 10:54:01,420 [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/BAAI/bge-large-zh-v1.5/79e7739b6ab944e86d6171e44d24c997fc1e0116/config.json "HTTP/1.1 200 OK"
+2026-05-09 10:54:01,685 [INFO] HTTP Request: HEAD https://huggingface.co/BAAI/bge-large-zh-v1.5/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-05-09 10:54:01,713 [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/BAAI/bge-large-zh-v1.5/79e7739b6ab944e86d6171e44d24c997fc1e0116/config.json "HTTP/1.1 200 OK"
+2026-05-09 10:54:01,951 [INFO] HTTP Request: HEAD https://huggingface.co/BAAI/bge-large-zh-v1.5/resolve/main/model.safetensors "HTTP/1.1 404 Not Found"
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]2026-05-09 10:54:02,206 [INFO] HTTP Request: GET https://huggingface.co/api/models/BAAI/bge-large-zh-v1.5 "HTTP/1.1 200 OK"
+Loading weights:  69%|██████▉   | 269/391 [00:00<00:00, 2669.75it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 2506.25it/s]
+2026-05-09 10:54:02,565 [INFO] HTTP Request: GET https://huggingface.co/api/models/BAAI/bge-large-zh-v1.5/commits/main "HTTP/1.1 200 OK"
+2026-05-09 10:54:02,824 [INFO] HTTP Request: GET https://huggingface.co/api/models/BAAI/bge-large-zh-v1.5/discussions?p=0 "HTTP/1.1 200 OK"
+2026-05-09 10:54:02,850 [INFO] [MemoryStore] BGE embedder loaded: BAAI/bge-large-zh-v1.5 dim=1024
+2026-05-09 10:54:02,861 [INFO] [MemoryStore] care_rules upserted: 7
+2026-05-09 10:54:02,879 [INFO] [System] Status(startup): agent=True mode=langgraph db=True embedder=True
+2026-05-09 10:54:02,880 [INFO] [Agent] Bridge tasks started
+2026-05-09 10:54:02,880 [INFO] [Bridge] Event consumer started
+2026-05-09 10:54:02,880 [INFO] [Bridge] Result consumer started
+2026-05-09 10:54:02,880 [INFO] [LearningAgent] Started, interval=24h
+2026-05-09 10:54:03,079 [INFO] HTTP Request: GET https://huggingface.co/api/models/BAAI/bge-large-zh-v1.5/commits/refs%2Fpr%2F35 "HTTP/1.1 200 OK"
+2026-05-09 10:54:03,106 [INFO] [Sensing] soft=False/False reasons=[]
+2026-05-09 10:54:03,110 [INFO] [Skip] 阈值未触发，无需介入
+2026-05-09 10:54:03,420 [INFO] HTTP Request: HEAD https://huggingface.co/BAAI/bge-large-zh-v1.5/resolve/refs%2Fpr%2F35/model.safetensors.index.json "HTTP/1.1 404 Not Found"
+2026-05-09 10:54:03,659 [INFO] HTTP Request: HEAD https://huggingface.co/BAAI/bge-large-zh-v1.5/resolve/refs%2Fpr%2F35/model.safetensors "HTTP/1.1 302 Found"
+2026-05-09 10:54:08,572 [INFO] WebSocket client disconnected. Total: 3
+2026-05-09 10:54:08,572 [INFO] connection closed
+2026-05-09 10:54:08,690 [INFO] WebSocket client disconnected. Total: 2
+2026-05-09 10:54:08,690 [INFO] connection closed
+2026-05-09 10:54:10,316 [INFO] Raw JSON received: {"type": "sensor", "data": {"soil_moisture": 5, "air_temp": 32.0, "air_humidity": 30.0, "light_intensity": 900, "watering": false, "scenario": "极端干旱", "scene_desc": "土壤湿度极低，植物面临严重缺水胁迫"}}
+2026-05-09 10:54:10,316 [INFO] Sensor data updated: {'soil_moisture': 5, 'air_temp': 32.0, 'air_humidity': 30.0, 'light_intensity': 900, 'watering': False, 'scenario': '极端干旱', 'scene_desc': '土壤湿度极低，植物面临严重缺水胁迫', 'timestamp': 1778295250.316839}
+2026-05-09 10:54:10,319 [WARNING] [RuleEngine] FAST PATH: soil_moisture=5 < 10.0, start pump
+2026-05-09 10:54:10,325 [WARNING] [RuleEngine] FAST PATH: soil_moisture=5 < 10.0, start pump
+2026-05-09 10:54:10,325 [INFO] [Sensing] Fast path triggered: soil_too_dry
+2026-05-09 10:54:10,327 [INFO] [Execution] Fast path commands: [{'device': 'water_pump', 'action': 'start', 'duration_sec': 30}]
+2026-05-09 10:54:19,164 [INFO] [LearningAgent] No rules updated after validation
+2026-05-09 10:54:20,337 [INFO] Raw JSON received: {"type": "sensor", "data": {"soil_moisture": 5, "air_temp": 32.0, "air_humidity": 30.0, "light_intensity": 900, "watering": false, "scenario": "极端干旱", "scene_desc": "土壤湿度极低，植物面临严重缺水胁迫"}}
+2026-05-09 10:54:20,337 [INFO] Sensor data updated: {'soil_moisture': 5, 'air_temp': 32.0, 'air_humidity': 30.0, 'light_intensity': 900, 'watering': False, 'scenario': '极端干旱', 'scene_desc': '土壤湿度极低，植物面临严重缺水胁迫', 'timestamp': 1778295260.3377051}
+2026-05-09 10:54:20,339 [WARNING] [RuleEngine] FAST PATH: soil_moisture=5 < 10.0, start pump
+2026-05-09 10:54:20,343 [WARNING] [RuleEngine] FAST PATH: soil_moisture=5 < 10.0, start pump
+2026-05-09 10:54:20,343 [INFO] [Sensing] Fast path triggered: soil_too_dry
+2026-05-09 10:54:20,344 [INFO] [Execution] Fast path commands: [{'device': 'water_pump', 'action': 'start', 'duration_sec': 30}]
+2026-05-09 10:54:30,359 [INFO] Raw JSON received: {"type": "sensor", "data": {"soil_moisture": 40, "air_temp": 38.0, "air_humidity": 45.0, "light_intensity": 950, "watering": false, "scenario": "高温胁迫", "scene_desc": "温度过高，超出植物适宜生长范围"}}
+2026-05-09 10:54:30,359 [INFO] Sensor data updated: {'soil_moisture': 40, 'air_temp': 38.0, 'air_humidity': 45.0, 'light_intensity': 950, 'watering': False, 'scenario': '高温胁迫', 'scene_desc': '温度过高，超出植物适宜生长范围', 'timestamp': 1778295270.359767}
+2026-05-09 10:54:30,370 [INFO] [Sensing] soft=True/False reasons=['温度偏高（38.0°C）']
+2026-05-09 10:54:33,149 [INFO] connection open
+2026-05-09 10:54:33,149 [INFO] WebSocket client connected. Total: 3
+2026-05-09 10:54:33,149 [INFO] [System] Status(client_register): agent=True mode=langgraph db=True embedder=True
+2026-05-09 10:54:33,149 [INFO] [System] Status(get_state): agent=True mode=langgraph db=True embedder=True
+2026-05-09 10:54:33,150 [INFO] WebSocket client disconnected. Total: 2
+2026-05-09 10:54:33,151 [INFO] connection closed
+2026-05-09 10:54:33,336 [INFO] [Supervisor] Route → care: 温度过高（38.0°C），超出植物适宜生长范围，需要浇水建议以缓解高温胁迫
+2026-05-09 10:54:34,821 [INFO] [Care] 建议：立即为植物提供遮阴，并适当增加空气流通，保持环境湿度在50%-70%之间。
+2026-05-09 10:54:39,157 [INFO] connection open
+2026-05-09 10:54:39,158 [INFO] WebSocket client connected. Total: 3
+2026-05-09 10:54:39,158 [INFO] [System] Status(client_register): agent=True mode=langgraph db=True embedder=True
+2026-05-09 10:54:39,158 [INFO] [System] Status(get_state): agent=True mode=langgraph db=True embedder=True
+2026-05-09 10:54:39,159 [INFO] WebSocket client disconnected. Total: 2
+2026-05-09 10:54:39,159 [INFO] connection closed
+2026-05-09 10:54:40,383 [INFO] Raw JSON received: {"type": "sensor", "data": {"soil_moisture": 40, "air_temp": 38.0, "air_humidity": 45.0, "light_intensity": 950, "watering": false, "scenario": "高温胁迫", "scene_desc": "温度过高，超出植物适宜生长范围"}}
+2026-05-09 10:54:40,383 [INFO] Sensor data updated: {'soil_moisture': 40, 'air_temp': 38.0, 'air_humidity': 45.0, 'light_intensity': 950, 'watering': False, 'scenario': '高温胁迫', 'scene_desc': '温度过高，超出植物适宜生长范围', 'timestamp': 1778295280.3830948}
+2026-05-09 10:54:40,388 [INFO] [Sensing] soft=True/False reasons=['温度偏高（38.0°C）']
+2026-05-09 10:54:43,208 [INFO] [Supervisor] Route → care: 温度过高（38.0°C），超出植物适宜生长范围，需要浇水建议以缓解高温胁迫
+2026-05-09 10:54:44,451 [INFO] [Care] 建议：增加遮阴，提高空气湿度，避免中午浇水。
+2026-05-09 10:54:47,104 [INFO] connection open
+2026-05-09 10:54:47,105 [INFO] WebSocket client connected. Total: 3
+2026-05-09 10:54:47,105 [INFO] [System] Status(client_register): agent=True mode=langgraph db=True embedder=True
+2026-05-09 10:54:47,225 [INFO] [System] Status(get_state): agent=True mode=langgraph db=True embedder=True
+2026-05-09 10:54:50,401 [INFO] Raw JSON received: {"type": "sensor", "data": {"soil_moisture": 35, "air_temp": 30.0, "air_humidity": 55.0, "light_intensity": 1200, "watering": false, "scenario": "光照过强", "scene_desc": "光照强度超过1000Lux，叶片可能灼伤"}}
+2026-05-09 10:54:50,401 [INFO] Sensor data updated: {'soil_moisture': 35, 'air_temp': 30.0, 'air_humidity': 55.0, 'light_intensity': 1200, 'watering': False, 'scenario': '光照过强', 'scene_desc': '光照强度超过1000Lux，叶片可能灼伤', 'timestamp': 1778295290.4010081}
+2026-05-09 10:54:50,408 [INFO] [Sensing] soft=True/False reasons=['光照过强（1200 lux）']
+2026-05-09 10:54:53,099 [INFO] [Supervisor] Route → alert: 光照强度超过1000Lux，叶片可能灼伤，需要评估是否需要采取防护措施
+2026-05-09 10:54:55,069 [INFO] [Alert] 轻微: 光照强度过高，可能导致叶片灼伤，建议在日照最强时段提供遮阴，降低光照强度。
+2026-05-09 10:55:00,423 [INFO] Raw JSON received: {"type": "sensor", "data": {"soil_moisture": 42, "air_temp": 22.0, "air_humidity": 68.0, "light_intensity": 50, "watering": false, "scenario": "光照不足", "scene_desc": "光照严重不足，影响光合作用"}}
+2026-05-09 10:55:00,423 [INFO] Sensor data updated: {'soil_moisture': 42, 'air_temp': 22.0, 'air_humidity': 68.0, 'light_intensity': 50, 'watering': False, 'scenario': '光照不足', 'scene_desc': '光照严重不足，影响光合作用', 'timestamp': 1778295300.423051}
+2026-05-09 10:55:00,430 [INFO] [Sensing] soft=True/False reasons=['光照不足（50 lux）']
+2026-05-09 10:55:02,781 [INFO] [Supervisor] Route → care: 光照严重不足，影响光合作用，需要调整光照条件
+2026-05-09 10:55:03,693 [INFO] [Care] 增加光照，移至明亮处；延长补光时间。
+2026-05-09 10:55:10,441 [INFO] Raw JSON received: {"type": "sensor", "data": {"soil_moisture": 48, "air_temp": 24.0, "air_humidity": 78.0, "light_intensity": 600, "watering": false, "scenario": "白粉病爆发", "scene_desc": "检测到白粉病，置信度0.92，需紧急处理"}}
+2026-05-09 10:55:10,442 [INFO] Sensor data updated: {'soil_moisture': 48, 'air_temp': 24.0, 'air_humidity': 78.0, 'light_intensity': 600, 'watering': False, 'scenario': '白粉病爆发', 'scene_desc': '检测到白粉病，置信度0.92，需紧急处理', 'timestamp': 1778295310.4425235}
+2026-05-09 10:55:10,443 [INFO] [PlantAgentSystem] Waiting for detection_update before routing disease scene 白粉病爆发
+2026-05-09 10:55:15,458 [INFO] TCP Client connected: ('127.0.0.1', 45305)
+2026-05-09 10:55:15,459 [INFO] Raw JSON received: {"type": "detection_result", "location_id": "sim-001", "detection_data": {"count": 1, "detections": [{"class": "powdery_mildew", "confidence": 0.93, "bbox": [50, 50, 200, 200]}], "image_ref": "p19"}, "scenario": "\u767d\u7c89\u75c5\u7206\u53d1"}
+2026-05-09 10:55:15,459 [INFO] Received detection from location sim-001: 1 objects
+2026-05-09 10:55:15,459 [INFO] Detection data updated: 1 objects detected
+2026-05-09 10:55:15,466 [INFO] Playing music: F:\smart_plant\smart_plant_system2\server\music\warning.mp3 (loops=-1)
+2026-05-09 10:55:15,466 [INFO] Smart Music: Playing warning.mp3 due to disease_detected
+2026-05-09 10:55:15,473 [INFO] [Sensing] soft=False/True reasons=['检测到 1 处病虫害（置信度满足阈值）']
+2026-05-09 10:55:17,038 [INFO] WebSocket client disconnected. Total: 2
+2026-05-09 10:55:17,038 [INFO] connection closed
+2026-05-09 10:55:17,068 [INFO] connection open
+2026-05-09 10:55:17,068 [INFO] WebSocket client connected. Total: 3
+2026-05-09 10:55:17,070 [INFO] [System] Status(client_register): agent=True mode=langgraph db=True embedder=True
+2026-05-09 10:55:17,084 [INFO] [System] Status(get_state): agent=True mode=langgraph db=True embedder=True
+2026-05-09 10:55:17,110 [INFO] WebSocket client disconnected. Total: 2
+2026-05-09 10:55:17,110 [INFO] connection closed
+2026-05-09 10:55:17,127 [INFO] connection open
+2026-05-09 10:55:17,128 [INFO] WebSocket client connected. Total: 3
+2026-05-09 10:55:17,129 [INFO] [System] Status(client_register): agent=True mode=langgraph db=True embedder=True
+2026-05-09 10:55:17,143 [INFO] [System] Status(get_state): agent=True mode=langgraph db=True embedder=True
+2026-05-09 10:55:18,010 [INFO] connection open
+2026-05-09 10:55:18,010 [INFO] WebSocket client connected. Total: 4
+2026-05-09 10:55:18,012 [INFO] [System] Status(client_register): agent=True mode=langgraph db=True embedder=True
+2026-05-09 10:55:18,311 [INFO] [Supervisor] Route → alert: 检测到 1 处病虫害（置信度满足阈值），需要病虫害评估
+2026-05-09 10:55:20,462 [INFO] Raw JSON received: {"type": "sensor", "data": {"soil_moisture": 50, "air_temp": 26.0, "air_humidity": 75.0, "light_intensity": 650, "watering": false, "scenario": "黑斑病", "scene_desc": "检测到黑斑病，置信度0.85，建议及时治疗"}}
+2026-05-09 10:55:20,462 [INFO] Sensor data updated: {'soil_moisture': 50, 'air_temp': 26.0, 'air_humidity': 75.0, 'light_intensity': 650, 'watering': False, 'scenario': '黑斑病', 'scene_desc': '检测到黑斑病，置信度0.85，建议及时治疗', 'timestamp': 1778295320.462839}
+2026-05-09 10:55:22,002 [INFO] [Alert] 轻微: 发现白粉病，建议清理受感染叶片，使用针对性杀菌剂，并改善通风和湿度。
+2026-05-09 10:55:22,004 [INFO] [PlantAgentSystem] Waiting for detection_update before routing disease scene 黑斑病
+2026-05-09 10:55:25,481 [INFO] Raw JSON received: {"type": "detection_result", "location_id": "sim-001", "detection_data": {"count": 1, "detections": [{"class": "black_spot", "confidence": 0.85, "bbox": [50, 50, 200, 200]}], "image_ref": "p38"}, "scenario": "\u9ed1\u6591\u75c5"}
+2026-05-09 10:55:25,482 [INFO] Received detection from location sim-001: 1 objects
+2026-05-09 10:55:25,482 [INFO] Detection data updated: 1 objects detected
+2026-05-09 10:55:25,490 [INFO] Music warning.mp3 is already playing, skipping restart.
+2026-05-09 10:55:25,490 [INFO] Smart Music: Playing warning.mp3 due to disease_detected
+2026-05-09 10:55:25,497 [INFO] [Sensing] soft=False/True reasons=['检测到 1 处病虫害（置信度满足阈值）']
+2026-05-09 10:55:27,358 [INFO] [Supervisor] Route → alert: 检测到 1 处病虫害（置信度满足阈值），需要病虫害评估
+2026-05-09 10:55:29,961 [INFO] [Alert] 轻微: 发现黑斑病，及时摘除病叶，保持通风，减少叶面滞水，使用杀菌剂防治。
+2026-05-09 10:55:30,482 [INFO] Raw JSON received: {"type": "sensor", "data": {"soil_moisture": 45, "air_temp": 25.0, "air_humidity": 72.0, "light_intensity": 700, "watering": false, "scenario": "炭疽病", "scene_desc": "检测到炭疽病，置信度0.88，发现病斑"}}
+2026-05-09 10:55:30,482 [INFO] Sensor data updated: {'soil_moisture': 45, 'air_temp': 25.0, 'air_humidity': 72.0, 'light_intensity': 700, 'watering': False, 'scenario': '炭疽病', 'scene_desc': '检测到炭疽病，置信度0.88，发现病斑', 'timestamp': 1778295330.4828212}
+2026-05-09 10:55:30,484 [INFO] [PlantAgentSystem] Waiting for detection_update before routing disease scene 炭疽病
+2026-05-09 10:55:30,663 [INFO] WebSocket client disconnected. Total: 3
+2026-05-09 10:55:30,663 [INFO] connection closed
+2026-05-09 10:55:30,690 [INFO] connection open
+2026-05-09 10:55:30,690 [INFO] WebSocket client connected. Total: 4
+2026-05-09 10:55:30,692 [INFO] [System] Status(client_register): agent=True mode=langgraph db=True embedder=True
+2026-05-09 10:55:30,774 [INFO] [System] Status(get_state): agent=True mode=langgraph db=True embedder=True
+2026-05-09 10:55:35,501 [INFO] Raw JSON received: {"type": "detection_result", "location_id": "sim-001", "detection_data": {"count": 1, "detections": [{"class": "anthracnose", "confidence": 0.87, "bbox": [50, 50, 200, 200]}], "image_ref": "p69"}, "scenario": "\u70ad\u75bd\u75c5"}
+2026-05-09 10:55:35,501 [INFO] Received detection from location sim-001: 1 objects
+2026-05-09 10:55:35,501 [INFO] Detection data updated: 1 objects detected
+2026-05-09 10:55:35,506 [INFO] Music warning.mp3 is already playing, skipping restart.
+2026-05-09 10:55:35,506 [INFO] Smart Music: Playing warning.mp3 due to disease_detected
+2026-05-09 10:55:35,513 [INFO] [Sensing] soft=False/True reasons=['检测到 1 处病虫害（置信度满足阈值）']
+2026-05-09 10:55:37,242 [INFO] [Supervisor] Route → alert: 检测到 1 处病虫害（置信度满足阈值），需要病虫害评估
+2026-05-09 10:55:39,492 [INFO] [Alert] 轻微: 发现炭疽病，清除病残组织，降低湿度，增强通风，使用针对性杀菌剂。
+2026-05-09 10:55:40,502 [INFO] Raw JSON received: {"type": "sensor", "data": {"soil_moisture": 40, "air_temp": 28.0, "air_humidity": 50.0, "light_intensity": 900, "watering": false, "scenario": "红蜘蛛病", "scene_desc": "检测到红蜘蛛，置信度0.79，叶片受到虫害"}}
+2026-05-09 10:55:40,502 [INFO] Sensor data updated: {'soil_moisture': 40, 'air_temp': 28.0, 'air_humidity': 50.0, 'light_intensity': 900, 'watering': False, 'scenario': '红蜘蛛病', 'scene_desc': '检测到红蜘蛛，置信度0.79，叶片受到虫害', 'timestamp': 1778295340.5025728}
+2026-05-09 10:55:40,503 [INFO] [PlantAgentSystem] Waiting for detection_update before routing disease scene 红蜘蛛病
+2026-05-09 10:55:45,523 [INFO] Raw JSON received: {"type": "detection_result", "location_id": "sim-001", "detection_data": {"count": 1, "detections": [{"class": "red_spider", "confidence": 0.76, "bbox": [50, 50, 200, 200]}], "image_ref": "p94"}, "scenario": "\u7ea2\u8718\u86db\u75c5"}
+2026-05-09 10:55:45,524 [INFO] Received detection from location sim-001: 1 objects
+2026-05-09 10:55:45,524 [INFO] Detection data updated: 1 objects detected
+2026-05-09 10:55:45,530 [INFO] Music warning.mp3 is already playing, skipping restart.
+2026-05-09 10:55:45,530 [INFO] Smart Music: Playing warning.mp3 due to disease_detected
+2026-05-09 10:55:45,537 [INFO] [Sensing] soft=False/True reasons=['检测到 1 处病虫害（置信度满足阈值）']
+2026-05-09 10:55:45,920 [INFO] connection open
+2026-05-09 10:55:45,920 [INFO] WebSocket client connected. Total: 5
+2026-05-09 10:55:45,922 [INFO] [System] Status(client_register): agent=True mode=langgraph db=True embedder=True
+2026-05-09 10:55:47,693 [INFO] [Supervisor] Route → alert: 检测到 1 处病虫害（置信度满足阈值），需要病虫害评估
+2026-05-09 10:55:49,337 [INFO] [Alert] 轻微: 发现红蜘蛛，建议提高空气湿度，清洗叶背，并喷洒杀螨剂控制虫口密度。
+2026-05-09 10:55:50,524 [INFO] Raw JSON received: {"type": "sensor", "data": {"soil_moisture": 55, "air_temp": 22.0, "air_humidity": 68.0, "light_intensity": 500, "watering": false, "scenario": "蚜虫病", "scene_desc": "检测到蚜虫，置信度0.83，需立即防治"}}
+2026-05-09 10:55:50,524 [INFO] Sensor data updated: {'soil_moisture': 55, 'air_temp': 22.0, 'air_humidity': 68.0, 'light_intensity': 500, 'watering': False, 'scenario': '蚜虫病', 'scene_desc': '检测到蚜虫，置信度0.83，需立即防治', 'timestamp': 1778295350.5242665}
+2026-05-09 10:55:50,526 [INFO] [PlantAgentSystem] Waiting for detection_update before routing disease scene 蚜虫病
+2026-05-09 10:55:55,547 [INFO] Raw JSON received: {"type": "detection_result", "location_id": "sim-001", "detection_data": {"count": 1, "detections": [{"class": "aphid", "confidence": 0.84, "bbox": [50, 50, 200, 200]}], "image_ref": "p135"}, "scenario": "\u869c\u866b\u75c5"}
+2026-05-09 10:55:55,547 [INFO] Received detection from location sim-001: 1 objects
+2026-05-09 10:55:55,548 [INFO] Detection data updated: 1 objects detected
+2026-05-09 10:55:55,553 [INFO] Music warning.mp3 is already playing, skipping restart.
+2026-05-09 10:55:55,553 [INFO] Smart Music: Playing warning.mp3 due to disease_detected
+2026-05-09 10:55:55,560 [INFO] [Sensing] soft=False/True reasons=['检测到 1 处病虫害（置信度满足阈值）']
+2026-05-09 10:55:57,767 [INFO] [Supervisor] Route → alert: 检测到 1 处病虫害（置信度满足阈值），需要病虫害评估
+2026-05-09 10:56:00,270 [INFO] [Alert] 轻微: 发现蚜虫，建议喷洒肥皂水或低毒杀虫剂，并引入瓢虫等天敌进行生物防治。
+2026-05-09 10:56:00,545 [INFO] Raw JSON received: {"type": "sensor", "data": {"soil_moisture": 45, "air_temp": 26.0, "air_humidity": 65.0, "light_intensity": 800, "watering": false, "scenario": "正常生长周期", "scene_desc": "植物处于健康生长状态，传感器数据正常"}}
+2026-05-09 10:56:00,545 [INFO] Sensor data updated: {'soil_moisture': 45, 'air_temp': 26.0, 'air_humidity': 65.0, 'light_intensity': 800, 'watering': False, 'scenario': '正常生长周期', 'scene_desc': '植物处于健康生长状态，传感器数据正常', 'timestamp': 1778295360.5452254}
+2026-05-09 10:56:00,552 [INFO] [Sensing] soft=False/False reasons=[]
+2026-05-09 10:56:00,557 [INFO] [Skip] 阈值未触发，无需介入
+2026-05-09 10:56:10,568 [INFO] Raw JSON received: {"type": "sensor", "data": {"soil_moisture": 5, "air_temp": 32.0, "air_humidity": 30.0, "light_intensity": 900, "watering": false, "scenario": "极端干旱", "scene_desc": "土壤湿度极低，植物面临严重缺水胁迫"}}
+2026-05-09 10:56:10,568 [INFO] Sensor data updated: {'soil_moisture': 5, 'air_temp': 32.0, 'air_humidity': 30.0, 'light_intensity': 900, 'watering': False, 'scenario': '极端干旱', 'scene_desc': '土壤湿度极低，植物面临严重缺水胁迫', 'timestamp': 1778295370.5680807}
+2026-05-09 10:56:10,570 [WARNING] [RuleEngine] FAST PATH: soil_moisture=5 < 10.0, start pump
+2026-05-09 10:56:10,572 [WARNING] [RuleEngine] FAST PATH: soil_moisture=5 < 10.0, start pump
+2026-05-09 10:56:10,572 [INFO] [Sensing] Fast path triggered: soil_too_dry
+2026-05-09 10:56:10,574 [INFO] [Execution] Fast path commands: [{'device': 'water_pump', 'action': 'start', 'duration_sec': 30}]

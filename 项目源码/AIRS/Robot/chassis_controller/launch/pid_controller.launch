@@ -1,0 +1,17 @@
+<launch>
+    <rosparam file="$(find chassis_controller)/config/pid_params.yaml" />
+    <rosparam file="$(find chassis_controller)/config/model_params.yaml" />
+
+    <arg name="freq" default="100"/>
+    <arg name="mode" default="0"/>
+    <arg name="cmd_freq" default="10"/>
+    
+    <node name="pid_controller_node" pkg="chassis_controller" type="pid_controller_node" output="screen">
+        <param name="freq" value="$(arg freq)" />
+        <param name="mode" value="$(arg mode)" />
+        <!-- 0: IMPEDANCE 1: SPEED 2: POSITION -->
+        <param name="cmd_freq" value="$(arg cmd_freq)" />
+        <param name="cmd_smooth" value="0.25" />
+    </node>
+    
+</launch>

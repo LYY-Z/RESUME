@@ -1,0 +1,30 @@
+import("//build/ohos.gni")
+import("../../../plugin.gni")
+
+ohos_shared_library("aiao_adapter") {
+    sources = [
+        "src/aiao_adapter.cpp"
+    ]
+
+    include_dirs = [
+        "include",
+        "${utils_path}/include",
+        "${aiao_manager_path}/framework/native/include"
+    ]
+
+    external_deps = [
+        "hilog:libhilog",
+        "c_utils:utils",
+        "ipc:ipc_core",
+        "aiao_manager:libaiao_native",
+    ]
+
+    use_exceptions = true
+
+    part_name = "kh_edgecomputing_thing_accessmanager_meta"
+    subsystem_name = "kh_edgecomputing"
+}
+
+group("aiao_adapter_target") {
+  deps = [ ":aiao_adapter" ]
+}

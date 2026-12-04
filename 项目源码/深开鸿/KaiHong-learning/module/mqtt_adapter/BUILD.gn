@@ -1,0 +1,36 @@
+import("//build/ohos.gni")
+import("../../../plugin.gni")
+
+ohos_shared_library("mqtt_adapter") {
+    sources = [
+        "src/mqtt_adapter.cpp",
+        "src/mqtt_adapter_callback.cpp"
+    ]
+
+    include_dirs = [
+        "include",
+        "${json_path}/include",
+        "${utils_path}/include",
+        "${khcommunication_path}/kh_iotsdk/include",
+        "${khcommunication_path}/kh_iotsdk/include/agentlite",
+        "${khcommunication_path}/kh_iotsdk/kh_iotsdk/include/util",
+        "${third_party_path}/cJSON"
+    ]
+
+    external_deps = [
+        "hilog:libhilog",
+        "ipc:ipc_core",
+        "c_utils:utils",
+        "eventhandler:libeventhandler",
+        "kh_iotsdk:khiotsdk"
+    ]
+
+    use_exceptions = true
+
+    part_name = "kh_edgecomputing_thing_accessmanager_meta"
+    subsystem_name = "kh_edgecomputing"
+}
+
+group("mqtt_adapter_target") {
+  deps = [ ":mqtt_adapter" ]
+}

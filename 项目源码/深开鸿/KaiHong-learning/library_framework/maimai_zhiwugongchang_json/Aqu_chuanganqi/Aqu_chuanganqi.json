@@ -1,0 +1,124 @@
+{
+    "name": "A区传感器",
+    "code": "a_zone_sensor",
+    "properties": [
+        {
+            "need": 0,
+            "valueType": {
+                "expands": {},
+                "type": "double"
+            },
+            "name": "DD",
+            "id": "DD",
+            "expands": {
+                "source": "device",
+                "metrics": [],
+                "type": [
+                    "read",
+                    "report"
+                ]
+            }
+        },
+        {
+            "need": 0,
+            "valueType": {
+                "expands": {},
+                "type": "double"
+            },
+            "name": "PH",
+            "id": "PH",
+            "expands": {
+                "source": "device",
+                "metrics": [],
+                "type": [
+                    "read",
+                    "report"
+                ]
+            }
+        },
+        {
+            "need": 0,
+            "valueType": {
+                "expands": {},
+                "type": "double"
+            },
+            "name": "EC",
+            "id": "EC",
+            "expands": {
+                "source": "device",
+                "metrics": [],
+                "type": [
+                    "read",
+                    "report"
+                ]
+            }
+        },
+        {
+            "need": 0,
+            "valueType": {
+                "expands": {},
+                "type": "double"
+            },
+            "name": "A区湿度",
+            "id": "AIR_HUMIDITY",
+            "expands": {
+                "source": "device",
+                "metrics": [],
+                "type": [
+                    "read",
+                    "report"
+                ]
+            }
+        },
+        {
+            "need": 0,
+            "valueType": {
+                "expands": {},
+                "type": "double"
+            },
+            "name": "A区温度",
+            "id": "AIR_TEMPERATURE",
+            "expands": {
+                "source": "device",
+                "metrics": [],
+                "type": [
+                    "read",
+                    "report"
+                ]
+            }
+        },
+        {
+            "need": 0,
+            "valueType": {
+                "expands": {},
+                "type": "double"
+            },
+            "name": "CO2浓度",
+            "id": "CO2",
+            "expands": {
+                "source": "device",
+                "metrics": [],
+                "type": [
+                    "read",
+                    "report"
+                ]
+            }
+        }
+    ],
+    "actions": [],
+    "events": [
+        {
+            "need": 0,
+            "valueType": {
+                "expands": {},
+                "type": "object",
+                "properties": []
+            },
+            "name": "adf",
+            "expands": {
+                "level": "ordinary"
+            },
+            "id": "afa"
+        }
+    ]
+}

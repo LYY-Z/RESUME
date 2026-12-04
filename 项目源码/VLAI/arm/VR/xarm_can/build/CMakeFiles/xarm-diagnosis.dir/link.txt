@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/xarm-diagnosis.dir/setup/xarm_can_diagnosis.cpp.o -o xarm-diagnosis  libxarm_can.a 

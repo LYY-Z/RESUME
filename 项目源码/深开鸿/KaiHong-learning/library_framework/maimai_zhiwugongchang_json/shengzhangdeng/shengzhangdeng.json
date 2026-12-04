@@ -1,0 +1,85 @@
+{
+    "name": "生长灯",
+    "code": "grow_light",
+    "properties": [
+        {
+            "need": 0,
+            "valueType": {
+                "expands": {},
+                "type": "int"
+            },
+            "name": "手自动模式",
+            "expands": {
+                "source": "device",
+                "metrics": [],
+                "type": [
+                    "read",
+                    "report"
+                ]
+            },
+            "id": "MANUAL_AUTO"
+        },
+        {
+            "need": 0,
+            "valueType": {
+                "expands": {},
+                "type": "int"
+            },
+            "name": "开关状态",
+            "expands": {
+                "source": "device",
+                "metrics": [],
+                "type": [
+                    "read",
+                    "report"
+                ]
+            },
+            "id": "openClose"
+        }
+    ],
+    "actions": [
+        {
+            "output": {
+                "expands": {},
+                "type": "object",
+                "properties": []
+            },
+            "async": false,
+            "need": 0,
+            "inputs": [
+                {
+                    "valueType": {
+                        "expands": {},
+                        "type": "int"
+                    },
+                    "name": "开关值",
+                    "id": "status"
+                }
+            ],
+            "name": "打开或关闭",
+            "id": "openClose"
+        },
+        {
+            "output": {
+                "expands": {},
+                "type": "object",
+                "properties": []
+            },
+            "async": false,
+            "need": 0,
+            "inputs": [
+                {
+                    "valueType": {
+                        "expands": {},
+                        "type": "int"
+                    },
+                    "name": "模式",
+                    "id": "status"
+                }
+            ],
+            "name": "手自动模式",
+            "id": "MANUAL_AUTO"
+        }
+    ],
+    "events": []
+}

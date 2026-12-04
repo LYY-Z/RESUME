@@ -1,0 +1,25 @@
+<launch>
+
+    <!-- 启用ps2手柄 -->
+    <group if="1">
+        <node pkg="chassis_controller" type="joystick_node_common.py" name="joystick_node" output="screen">
+            <rosparam file="$(find chassis_controller)/config/ps2.yaml" />
+            <param name="linear_scale" value="0.1" />
+            <param name="angular_scale" value="0.5" />
+            <param name="deadzone" value="0.1" />
+            <param name="rate" value="10"  />
+        </node>
+    </group>
+
+    <!-- 启用xbox手柄 -->
+    <group if="0">
+        <node pkg="chassis_controller" type="joystick_node_common.py" name="joystick_node" output="screen">
+            <rosparam file="$(find chassis_controller)/config/xbox.yaml" />
+            <param name="linear_scale" value="0.1" />
+            <param name="angular_scale" value="0.5" />
+            <param name="deadzone" value="0.1" />
+            <param name="rate" value="10"  />
+        </node>
+    </group>
+
+</launch>

@@ -1,0 +1,205 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智慧生态舱 v2.0</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="scan-line"></div>
+    <div class="bg-grid"></div>
+
+    <div class="container">
+        <!-- 顶部导航 -->
+        <header>
+            <div class="logo">SMART PLANT <span class="highlight">v2</span> <span class="version-badge">MULTI-AGENT</span></div>
+            <div class="header-controls">
+                <div class="plant-selector">
+                    <label for="plant-type-select" class="plant-label">🌿 PLANT:</label>
+                    <select id="plant-type-select" class="cyber-select" onchange="changePlantType(this.value)">
+                        <option value="general">通用</option>
+                        <option value="rose">玫瑰</option>
+                        <option value="tomato">番茄</option>
+                        <option value="cucumber">黄瓜</option>
+                        <option value="orchid">兰花</option>
+                        <option value="cactus">仙人掌</option>
+                    </select>
+                </div>
+                <a href="agent-lab.html" class="cyber-btn small lab-btn" target="_blank">⚗ AGENT LAB</a>
+            </div>
+            <div class="status-bar">
+                <span id="connection-status" class="status-item offline">● OFFLINE</span>
+                <span id="clock" class="status-item">00:00:00</span>
+            </div>
+        </header>
+
+        <!-- 主仪表盘（3列） -->
+        <main class="dashboard">
+
+            <!-- 左列：传感器 + 趋势图 + Agent 统计 -->
+            <section class="panel sensor-panel">
+                <div class="panel-header">📊 ENVIRONMENTAL DATA</div>
+                <div class="sensor-grid">
+                    <div class="sensor-card">
+                        <div class="sensor-icon">🌡️</div>
+                        <div class="sensor-label">TEMPERATURE (°C)</div>
+                        <div class="sensor-value" id="temp">--</div>
+                        <div class="sensor-bar-wrap"><div class="sensor-bar"><div class="bar-fill" id="temp-bar" style="width:0%"></div></div></div>
+                    </div>
+                    <div class="sensor-card">
+                        <div class="sensor-icon">🌱</div>
+                        <div class="sensor-label">SOIL MOISTURE (%)</div>
+                        <div class="sensor-value" id="moisture">--</div>
+                        <div class="sensor-bar-wrap"><div class="sensor-bar"><div class="bar-fill" id="moisture-bar" style="width:0%"></div></div></div>
+                    </div>
+                    <div class="sensor-card">
+                        <div class="sensor-icon">💧</div>
+                        <div class="sensor-label">AIR HUMIDITY (%)</div>
+                        <div class="sensor-value" id="humidity">--</div>
+                        <div class="sensor-bar-wrap"><div class="sensor-bar"><div class="bar-fill" id="humidity-bar" style="width:0%"></div></div></div>
+                    </div>
+                    <div class="sensor-card">
+                        <div class="sensor-icon">☀️</div>
+                        <div class="sensor-label">LIGHT (Lux)</div>
+                        <div class="sensor-value" id="light">--</div>
+                        <div class="sensor-bar-wrap"><div class="sensor-bar"><div class="bar-fill" id="light-bar" style="width:0%"></div></div></div>
+                    </div>
+                </div>
+                <!-- 当前场景：移至传感器网格和趋势图之间 -->
+                <div class="control-group" id="scenario-group" style="display:none;padding:5px 8px;border-bottom:1px solid rgba(0,243,255,.1)">
+                    <div class="sub-header">🌍 CURRENT SCENARIO</div>
+                    <div id="scenario-label" style="color:#00f3ff;font-size:11px;font-family:'Orbitron',monospace;letter-spacing:1px">--</div>
+                    <div id="scenario-desc" style="color:#aaa;font-size:10px;margin-top:3px"></div>
+                </div>
+                <div class="trend-section">
+                    <div class="sub-header">SENSOR TREND (LAST 60)</div>
+                    <canvas id="trend-chart"></canvas>
+                </div>
+                <div class="agent-stats-row">
+                    <div class="stat-block"><div class="stat-val" id="stat-llm">0</div><div class="stat-lbl">LLM</div></div>
+                    <div class="stat-block warn"><div class="stat-val" id="stat-alert">0</div><div class="stat-lbl">ALERT</div></div>
+                    <div class="stat-block ok"><div class="stat-val" id="stat-care">0</div><div class="stat-lbl">CARE</div></div>
+                    <div class="stat-block dim"><div class="stat-val" id="stat-skip">0</div><div class="stat-lbl">SKIP</div></div>
+                    <div class="stat-block exec"><div class="stat-val" id="stat-exec">0</div><div class="stat-lbl">EXEC</div></div>
+                </div>
+            </section>
+
+            <!-- 中列：视觉检测 + AI 对话 -->
+            <section class="panel center-panel">
+                <div class="visual-section">
+                    <div class="panel-header">🎥 VISUAL FEED</div>
+                    <div class="camera-feed" id="camera-feed">
+                        <div class="placeholder-text" id="cam-placeholder">NO SIGNAL</div>
+                        <img id="detection-image" src="" alt="" style="display:none">
+                    </div>
+                    <div class="detection-info" id="detection-info">SYSTEM READY</div>
+                </div>
+                <div class="ai-section">
+                    <div class="panel-header">🤖 AI INTERFACE</div>
+                    <div class="chat-history" id="chat-history">
+                        <div class="message system">AI 核心初始化中...</div>
+                    </div>
+                    <div class="chat-controls">
+                        <button id="record-btn" class="cyber-btn small">🎤 VOICE</button>
+                        <input type="text" id="chat-input" placeholder="输入指令或与AI对话...">
+                        <button id="send-btn" class="cyber-btn small">SEND</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 右列：Agent 管道 + 决策历史 + 控制 + 日志 -->
+            <section class="panel control-panel">
+
+                <!-- Agent 管道可视化 -->
+                <div class="agent-pipeline-section">
+                    <div class="panel-header">🧠 MULTI-AGENT PIPELINE</div>
+                    <div class="pipeline-flow" id="pipeline-flow">
+                        <div class="pf-col">
+                            <div class="agent-node node-sensing idle" id="node-sensing">🔍SEN</div>
+                        </div>
+                        <div class="pf-arrow">→</div>
+                        <div class="pf-col">
+                            <div class="agent-node node-supervisor idle" id="node-supervisor">🧠SUP</div>
+                        </div>
+                        <div class="pf-arrow">→</div>
+                        <div class="pf-col">
+                            <div class="agent-node node-care idle" id="node-care">🌱CARE</div>
+                            <div class="agent-node node-alert idle" id="node-alert">🚨ALERT</div>
+                            <div class="agent-node node-execution idle" id="node-execution">⚡EXEC</div>
+                            <div class="agent-node node-skip idle" id="node-skip">⏭SKIP</div>
+                        </div>
+                    </div>
+                    <div class="current-decision" id="current-decision">
+                        <span style="opacity:.4;font-size:10px">STANDBY — 等待传感器数据...</span>
+                    </div>
+                </div>
+
+                <!-- 决策历史（flex:1 可滚动） -->
+                <div class="decisions-feed" id="decisions-feed">
+                    <div style="opacity:.3;font-size:10px;padding:4px;text-align:center">— 决策历史 —</div>
+                </div>
+
+                <!-- 记忆状态 -->
+                <div class="memory-status">
+                    <div class="mem-row">
+                        <div class="mem-chip"><div class="mem-dot off" id="mem-dot-db"></div> DB</div>
+                        <div class="mem-chip"><div class="mem-dot off" id="mem-dot-rag"></div> RAG</div>
+                        <div class="mem-chip"><div class="mem-dot off" id="mem-dot-agent"></div> <span id="mem-agent-mode">Agent</span></div>
+                        <div class="mem-chip" id="mem-records" style="display:none">📝 <span id="mem-records-val">0</span></div>
+                    </div>
+                </div>
+
+                <!-- 水泵控制 -->
+                <div class="control-group">
+                    <div class="sub-header">WATER CONTROL</div>
+                    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                        <div class="water-status" id="water-status">PUMP: OFF</div>
+                        <div class="mode-toggle">
+                            <label class="switch"><input type="checkbox" id="manual-mode-toggle" onchange="toggleManualMode(this)"><span class="slider round"></span></label>
+                            <span id="mode-label" style="font-size:9px">AUTO</span>
+                        </div>
+                        <button class="cyber-btn small" onclick="controlWater('on')" id="btn-water-on" disabled>ON</button>
+                        <button class="cyber-btn small warning" onclick="controlWater('off')" id="btn-water-off" disabled>OFF</button>
+                    </div>
+                </div>
+
+                <!-- 音乐控制 -->
+                <div class="control-group">
+                    <div class="sub-header">MUSIC</div>
+                    <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap">
+                        <div class="music-status" id="music-status" style="flex:1;min-width:60px;border-color:rgba(0,243,255,.3);color:rgba(0,243,255,.5)">STOPPED</div>
+                        <button class="cyber-btn small" onclick="playMusic('happy.mp3')">HAPPY</button>
+                        <button class="cyber-btn small" onclick="playMusic('calm.mp3')">CALM</button>
+                        <button class="cyber-btn small warning" onclick="stopMusic()">STOP</button>
+                    </div>
+                </div>
+
+                <!-- 系统日志 -->
+                <div class="log-section">
+                    <div class="panel-header">📋 SYSTEM LOG</div>
+                    <div class="log-terminal" id="log-terminal">
+                        <div>&gt; System initialized</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Agent 确认弹窗 -->
+    <div id="agent-confirm-modal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(5,10,20,.88);align-items:center;justify-content:center">
+        <div style="border:1px solid var(--warning-color);background:#050a14;padding:1.5rem;max-width:400px;width:90%;box-shadow:0 0 28px rgba(255,51,51,.4)">
+            <div style="color:var(--warning-color);font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:.12em;margin-bottom:1rem">⚠ AGENT CONFIRMATION REQUIRED</div>
+            <div id="agent-confirm-msg" style="color:var(--text-color);margin-bottom:1.2rem;line-height:1.6;font-size:13px"></div>
+            <div style="display:flex;gap:.8rem;justify-content:flex-end">
+                <button id="agent-confirm-no" class="cyber-btn small warning">REJECT</button>
+                <button id="agent-confirm-yes" class="cyber-btn small">APPROVE</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js?v=20260509"></script>
+</body>
+</html>

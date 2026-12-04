@@ -1,0 +1,11 @@
+<launch>
+    <node name="ui_node" pkg="chassis_controller" type="ui_node.py" output="screen" respawn="false">
+
+        <param name="mjcf_path"      type="string" value="$(find mujoco_rl_env)ballbotgym/assets/BWR1-4.xml" />
+        <param name="window_width"   type="int"    value="10"/>
+        <param name="rate"            type="int"    value="10"  />
+        <param name="linear_scale"    type="double" value="0.2" />
+        <param name="angular_scale"   type="double" value="0.5"  />
+
+    </node>
+</launch>

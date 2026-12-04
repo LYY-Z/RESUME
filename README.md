@@ -18,7 +18,7 @@
 | 查看投递用简历 | [01_简历/](01_简历/) |
 | 系统复习嵌入式/C++基础八股 | [02_面试准备/README.md](02_面试准备/README.md) |
 | 按项目复习技术细节和面试题 | [03_项目文档/README.md](03_项目文档/README.md) |
-| 回看原始项目代码 | [AIRS/](AIRS/)、[VLAI/](VLAI/)、[RoboMaster英雄机器人电控系统/](RoboMaster英雄机器人电控系统/)、[基于OpenHarmony的智能园艺系统/](基于OpenHarmony的智能园艺系统/)、[智能车自主导航系统/](智能车自主导航系统/) |
+| 回看原始项目代码 | [AIRS/](项目源码/AIRS/)、[VLAI/](项目源码/VLAI/)、[RoboMaster英雄机器人电控系统/](项目源码/RoboMaster英雄机器人电控系统/)、[基于OpenHarmony的智能园艺系统/](项目源码/基于OpenHarmony的智能园艺系统/)、[智能车自主导航系统/](项目源码/智能车自主导航系统/) |
 
 ---
 

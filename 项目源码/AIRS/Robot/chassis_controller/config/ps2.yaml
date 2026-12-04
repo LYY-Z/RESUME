@@ -1,0 +1,25 @@
+# ========== 摇杆轴 ==========
+axis_left_x: 0
+axis_left_y: 1
+axis_right_x: 2
+axis_right_y: 3
+# ========== 扳机轴（线性输入，0.0~1.0）==========
+axis_trigger_left: 4   # L2
+axis_trigger_right: 5  # R2
+# ========== 面板按键（主操作区，十字排列）==========
+button_face_bottom: 0   # Cross (X)
+button_face_right:  1   # Circle (O)
+button_face_left:   3   # Square (□)
+button_face_top:    4   # Triangle (△)
+# ========== 肩部按键 ==========
+button_shoulder_left:  6  # L1
+button_shoulder_right: 7  # R1
+# ========== 系统与功能键 ==========
+button_select:   8   # Share
+button_start:    9   # Options
+button_guide:   12   # PS
+# ========== 摇杆按下 ==========
+button_stick_left:  13
+button_stick_right: 14
+# ========== 触摸板（仅 PS4/PS5）==========
+button_touchpad: 13

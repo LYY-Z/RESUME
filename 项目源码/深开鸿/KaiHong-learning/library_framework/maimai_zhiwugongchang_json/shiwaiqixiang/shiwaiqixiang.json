@@ -1,0 +1,127 @@
+{
+    "name": "室外气象",
+    "code": "outdoor_weather",
+    "properties": [
+        {
+            "need": 0,
+            "valueType": {
+                "expands": {},
+                "type": "int"
+            },
+            "name": "光照",
+            "expands": {
+                "source": "device",
+                "metrics": [],
+                "type": [
+                    "read",
+                    "report"
+                ]
+            },
+            "id": "AIR_LUX"
+        },
+        {
+            "need": 0,
+            "valueType": {
+                "expands": {},
+                "type": "int"
+            },
+            "name": "风速",
+            "expands": {
+                "source": "device",
+                "metrics": [],
+                "type": [
+                    "read",
+                    "report"
+                ]
+            },
+            "id": "WIND_SPEED"
+        },
+        {
+            "need": 0,
+            "valueType": {
+                "expands": {},
+                "type": "int"
+            },
+            "name": "二氧化碳浓度",
+            "expands": {
+                "source": "device",
+                "metrics": [],
+                "type": [
+                    "read",
+                    "report"
+                ]
+            },
+            "id": "CO2"
+        },
+        {
+            "need": 0,
+            "valueType": {
+                "expands": {},
+                "type": "int"
+            },
+            "name": "降雨",
+            "expands": {
+                "source": "device",
+                "metrics": [],
+                "type": [
+                    "read",
+                    "report"
+                ]
+            },
+            "id": "RAIN"
+        },
+        {
+            "need": 0,
+            "valueType": {
+                "expands": {},
+                "type": "int"
+            },
+            "name": "风向",
+            "expands": {
+                "source": "device",
+                "metrics": [],
+                "type": [
+                    "read",
+                    "report"
+                ]
+            },
+            "id": "WIND_DIRECTION"
+        },
+        {
+            "need": 0,
+            "valueType": {
+                "expands": {},
+                "type": "float"
+            },
+            "name": "湿度",
+            "expands": {
+                "source": "device",
+                "metrics": [],
+                "type": [
+                    "read",
+                    "report"
+                ]
+            },
+            "id": "AIR_HUMIDITY"
+        },
+        {
+            "need": 0,
+            "valueType": {
+                "expands": {},
+                "type": "float"
+            },
+            "name": "温度",
+            "expands": {
+                "source": "device",
+                "metrics": [],
+                "type": [
+                    "read",
+                    "report"
+                ]
+            },
+            "id": "AIR_TEMPERATURE"
+        }
+    ],
+    "actions": [],
+    "events": []
+}

@@ -1,0 +1,64 @@
+# Copyright (c) 2025 Shenzhen Kaihong Digital Industry Development Co., Ltd.
+# Licensed under the Apache License, Version 2.0 (the "License")
+
+import("//build/ohos.gni")
+import("../../../plugin.gni")
+
+# 设备处理器基类（动态库）
+ohos_shared_library("libbase_device_handler") {
+    sources = [
+        "base/base_device_handler.cpp",
+    ]
+    
+    use_exceptions = true
+    
+    include_dirs = plugin_include_dirs
+    include_dirs += [
+        "base",
+        "../base/thread_pool",
+    ]
+    
+    deps = [
+        "../base:libthread_pool_manager",  # 依赖线程池动态库
+    ]
+    deps += plugin_deps
+    
+    external_deps = plugin_external_deps
+    
+    part_name = "kh_edgecomputing_thing_accessmanager_meta"
+    subsystem_name = "kh_edgecomputing"
+}
+
+# 设备处理器基类（静态库）
+ohos_static_library("libbase_device_handler_static") {
+    sources = [
+        "base/base_device_handler.cpp",
+    ]
+    
+    use_exceptions = true
+    
+    include_dirs = plugin_include_dirs
+    include_dirs += [
+        "base",
+        "../base/thread_pool",
+    ]
+    
+    deps = [
+        "../base:libthread_pool_manager_static",  # 依赖线程池静态库
+    ]
+    deps += plugin_deps
+    
+    external_deps = plugin_external_deps
+    
+    part_name = "kh_edgecomputing_thing_accessmanager_meta"
+    subsystem_name = "kh_edgecomputing"
+}
+
+# 设备处理器目标
+group("device_handler_target") {
+    deps = [
+        ":libbase_device_handler",
+        "../base:base_target",
+    ]
+}
+

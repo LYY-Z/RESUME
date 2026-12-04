@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=61", "wheel", "cython>=3.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xarm_teleop_sdk"
+version = "1.0.0"
+description = "xarm_teleop SDK — 双臂遥操作 Python SDK（MuJoCo + VR + ROS2）"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+authors = [
+    {name = "VLAI Team"}
+]
+keywords = ["robotics", "teleoperation", "xarm", "mujoco", "ik", "vr"]
+
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "pyyaml>=6.0",
+    "mujoco>=3.0",
+    "mink>=0.3",
+    "loop-rate-limiters>=0.3",
+    "meshcat>=0.3",
+]
+
+[project.optional-dependencies]
+# 开发与调试依赖
+dev = [
+    "cython>=3.0",
+    "pytest>=7.0",
+    "black>=23.0",
+    "isort>=5.0",
+]
+# 完整运行环境（含 ROS2 Python 绑定，需手动安装 ROS2）
+full = [
+    "xarm_teleop_sdk[dev]",
+]
+
+[tool.setuptools]
+packages = [
+    "xarm_teleop_sdk",
+    "xarm_teleop_sdk.utils",
+    "xarm_teleop_sdk._core",
+]
+
+[tool.setuptools.package-data]
+xarm_teleop_sdk = ["**/*.py"]
+"xarm_teleop_sdk._core" = ["*.so", "*.pyd"]
+
+[project.scripts]
+# 命令行快捷入口
+xarm-teleop = "xarm_teleop_sdk._cli:main"

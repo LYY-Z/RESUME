@@ -1,0 +1,38 @@
+# Copyright (c) 2025 Shenzhen Kaihong Digital Industry Development Co., Ltd.
+# Licensed under the Apache License, Version 2.0 (the "License");
+
+import("//build/ohos.gni")
+import("../../../plugin.gni")
+
+ohos_shared_library("libweather_station_handler") {
+    sources = [
+        "src/weather_station_handler.cpp",
+    ]
+
+    use_exceptions = true
+
+    include_dirs = plugin_include_dirs
+    include_dirs += [
+        "include",
+        "../device_handler/base",
+        "${module_path}/modbus_adapter/include",
+        "//third_party/agile_modbus/inc",
+        "//third_party/agile_modbus/examples/common",
+        "//extension/communication/netstack/services/modbusservice/include",
+    ]
+
+    deps = [
+        "../device_handler:libbase_device_handler_static",
+        "${module_path}/modbus_adapter:modbus_adapter_static",
+    ]
+    deps += plugin_deps
+
+    external_deps = plugin_external_deps
+
+    part_name = "kh_edgecomputing_thing_accessmanager_meta"
+    subsystem_name = "kh_edgecomputing"
+}
+
+group("weather_station_component_target") {
+  deps = [ ":libweather_station_handler" ]
+}

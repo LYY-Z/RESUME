@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/motor-check.dir/setup/motor_check.cpp.o -o motor-check  libxarm_can.a 

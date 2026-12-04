@@ -1,0 +1,8 @@
+*.pyc
+*.bak
+*.ply
+*.mp4
+MUJOCO_LOG.TXT
+/.vscode
+*/__pycache__
+/saves

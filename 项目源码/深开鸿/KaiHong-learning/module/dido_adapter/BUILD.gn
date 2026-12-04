@@ -1,0 +1,30 @@
+import("//build/ohos.gni")
+import("../../../plugin.gni")
+
+ohos_shared_library("dido_adapter") {
+    sources = [
+        "src/dido_adapter.cpp"
+    ]
+
+    include_dirs = [
+        "include",
+        "${utils_path}/include",
+        "${gpio_manager_path}/interface/innerkits/native/include",
+    ]
+
+    external_deps = [
+        "hilog:libhilog",
+        "c_utils:utils",
+        "ipc:ipc_core",
+        "gpio_manager:gpio_client",
+    ]
+
+    use_exceptions = true
+
+    part_name = "kh_edgecomputing_thing_accessmanager_meta"
+    subsystem_name = "kh_edgecomputing"
+}
+
+group("dido_adapter_target") {
+  deps = [ ":dido_adapter" ]
+}

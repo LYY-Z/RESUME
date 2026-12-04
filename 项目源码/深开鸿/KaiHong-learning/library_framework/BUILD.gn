@@ -1,0 +1,17 @@
+# Copyright (c) 2025 Shenzhen Kaihong Digital Industry Development Co., Ltd.
+# Licensed under the Apache License, Version 2.0 (the "License")
+
+import("//build/ohos.gni")
+
+# 设备插件框架主构建文件
+
+group("thingaccessmanager_library_framework_target") {
+    deps = [
+        "base:base_target",
+        "device_handler:device_handler_target",
+        "mock_component:mock_component_target",
+        "ground_lock_component:ground_lock_component_target",
+        "l0_mock_component:l0_mock_component_target",
+    ]
+}
+

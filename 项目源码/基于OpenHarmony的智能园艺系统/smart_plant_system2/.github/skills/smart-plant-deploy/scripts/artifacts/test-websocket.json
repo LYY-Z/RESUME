@@ -1,0 +1,194 @@
+{
+  "name": "test-websocket",
+  "timestamp": "2026-05-08T18:44:52",
+  "passed": true,
+  "checks": [
+    {
+      "name": "new system_status",
+      "passed": true,
+      "detail": "system_status"
+    },
+    {
+      "name": "new sensor_update",
+      "passed": true,
+      "detail": "sensor_update"
+    },
+    {
+      "name": "old sensor_update",
+      "passed": true,
+      "detail": "sensor_update"
+    },
+    {
+      "name": "new detection_update",
+      "passed": true,
+      "detail": "detection_update"
+    },
+    {
+      "name": "old detection_update",
+      "passed": true,
+      "detail": "detection_update"
+    },
+    {
+      "name": "new clear detection",
+      "passed": true,
+      "detail": "detection_update"
+    },
+    {
+      "name": "old clear detection",
+      "passed": true,
+      "detail": "detection_update"
+    }
+  ],
+  "samples": {
+    "new_messages": [
+      {
+        "type": "init_state",
+        "data": {
+          "sensor": {},
+          "detection": {},
+          "chat": []
+        }
+      },
+      {
+        "type": "system_status",
+        "data": {
+          "agent_enabled": true,
+          "agent_mode": "langgraph",
+          "db_connected": true,
+          "embedding_ready": false,
+          "stats": {
+            "sensor_records": 0,
+            "action_logs": 0
+          },
+          "learning_status": {
+            "last_learn_time": null,
+            "data_count": 0,
+            "adj_count": 0
+          },
+          "timestamp": 1778237092.426542
+        }
+      },
+      {
+        "type": "init_state",
+        "data": {
+          "sensor": {},
+          "detection": {},
+          "chat": []
+        }
+      },
+      {
+        "type": "system_status",
+        "data": {
+          "agent_enabled": true,
+          "agent_mode": "langgraph",
+          "db_connected": true,
+          "embedding_ready": false,
+          "stats": {
+            "sensor_records": 0,
+            "action_logs": 0
+          },
+          "learning_status": {
+            "last_learn_time": null,
+            "data_count": 0,
+            "adj_count": 0
+          },
+          "timestamp": 1778237092.430532
+        }
+      },
+      {
+        "type": "sensor_update",
+        "data": {
+          "air_temp": 41.2,
+          "air_humidity": 78.0,
+          "soil_moisture": 8.0,
+          "light_intensity": 780,
+          "watering": false,
+          "timestamp": 1778237092.430532
+        }
+      },
+      {
+        "type": "detection_update",
+        "data": {
+          "detections": [
+            {
+              "class": "powdery_mildew",
+              "confidence": 0.95,
+              "bbox": [
+                10,
+                10,
+                120,
+                120
+              ]
+            }
+          ],
+          "image_base64": "",
+          "timestamp": 1778237092.4386458,
+          "count": 1,
+          "image_path": null
+        }
+      },
+      {
+        "type": "detection_update",
+        "data": {
+          "detections": [],
+          "image_base64": "",
+          "timestamp": 1778237092.4415913,
+          "count": 0,
+          "image_path": null
+        }
+      }
+    ],
+    "old_messages": [
+      {
+        "type": "init_state",
+        "data": {
+          "sensor": {},
+          "detection": {},
+          "chat": []
+        }
+      },
+      {
+        "type": "sensor_update",
+        "data": {
+          "air_temp": 41.2,
+          "air_humidity": 78.0,
+          "soil_moisture": 8.0,
+          "light_intensity": 780,
+          "watering": false,
+          "timestamp": 1778237092.427544
+        }
+      },
+      {
+        "type": "detection_update",
+        "data": {
+          "detections": [
+            {
+              "class": "powdery_mildew",
+              "confidence": 0.95,
+              "bbox": [
+                10,
+                10,
+                120,
+                120
+              ]
+            }
+          ],
+          "image_base64": "",
+          "timestamp": 1778237092.4340487,
+          "count": 1,
+          "image_path": null
+        }
+      },
+      {
+        "type": "detection_update",
+        "data": {
+          "detections": [],
+          "image_base64": "",
+          "timestamp": 1778237092.439587,
+          "count": 0,
+          "image_path": null
+        }
+      }
+    ]
+  }
+}

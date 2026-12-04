@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xrobotoolkit_teleop"
+version = "0.1.0"
+description = "XRoboToolkit Teleoperation Framework for dual-arm robot control via VR"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [
+    {name = "XR Robotics", email = "info@xr-robotics.com"}
+]
+
+dependencies = [
+    "numpy>=1.19.0",
+    "scipy>=1.5.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=6.0",
+    "black>=21.0",
+]
+
+[tool.setuptools]
+packages = ["xrobotoolkit_teleop"]
+
+[tool.setuptools.package-data]
+xrobotoolkit_teleop = ["**/*.py"]

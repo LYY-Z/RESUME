@@ -1,0 +1,42 @@
+controllers:
+  RollLoop:
+    Kd: 46.8
+    Ki: 0.0
+    Kp: 161.0
+    i_clamp: 1.0
+    o_clamp: 100.0
+  PitchLoop:
+    Kd: 46.8
+    Ki: 0.0
+    Kp: 161.0
+    i_clamp: 1.0
+    o_clamp: 100.0
+  Others:
+    t2v: 0.75
+    tff_a: 0.0
+    tff_g: 1.01
+  XLoop:
+    Kd: 0.3
+    Ki: 0.0
+    Kp: 0.06
+    i_clamp: 1.0
+    o_clamp: 0.1
+  YLoop:
+    Kd: 0.3
+    Ki: 0.0
+    Kp: 0.06
+    i_clamp: 1.0
+    o_clamp: 0.1
+  WheelVelocityLoop:
+    Kd: 0.0
+    Ki: 10.0
+    Kp: 6.0
+    i_clamp: 1.0
+    o_clamp: 8.0
+  YawLoop:
+    Kd: 3.4
+    Ki: 0.0
+    Kp: 3.0
+    i_clamp: 1.0
+    o_clamp: 2.0
+saved_at: '2025-12-11 13:20:19'
