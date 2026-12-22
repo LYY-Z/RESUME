@@ -876,5 +876,5 @@ bool PIDController::setPidParams(chassis_controller::SetPidParams::Request& req,
 | 为什么 Mahony | 模块自带融合受磁干扰且不可调；只要 roll、pitch，Mahony 两个参数够用 |
 | Mahony 参数 | Kp = 0.5（时间常数约 2 s），Ki = 0，启动 2 s 内 Kp = 10；加速度偏离 g 超 15% 不修正 |
 | 在线调参 | 每路 PID 一个 `set_parameters` 服务，改增益时清积分；单线程 spin 无并发问题 |
-| 最难的问题 | 灯带时序（GPIO → 关中断 → PWM 加 DMA），或三板同上总线丢帧（自动重传没开） |
+| 本项目最难的问题 | 灯带时序（GPIO → 关中断 → PWM 加 DMA），或三板同上总线丢帧（自动重传没开） |
 | 重做会改什么 | 手加反馈；CAN 采样点；状态共享先做用户态；话题用自定义消息 |
